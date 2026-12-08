@@ -1,0 +1,2156 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXUS - Fully Functional Admin Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts Inter & Plus Jakarta Sans -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              nexus: {
+                blue: "#A3C6E8",
+                blueDark: "#6FA4D7",
+                blueLight: "#EEF5FC",
+                navy: "#1E293B",
+                grayBg: "#F8FAFC",
+                card: "#FFFFFF",
+              },
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #f8fafc;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+      /* Tab Smooth Transition */
+      .tab-content {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+      }
+      .tab-content.active {
+        display: block;
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body class="text-slate-700 antialiased flex h-screen overflow-hidden">
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div
+      id="toastContainer"
+      class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
+    ></div>
+
+    <!-- SIDEBAR NAV -->
+    <aside
+      class="w-64 bg-white border-r border-slate-100 flex flex-col justify-between hidden md:flex z-20 select-none"
+    >
+      <div>
+        <!-- Logo Header -->
+        <div class="h-20 flex items-center px-6 border-b border-slate-100">
+          <div
+            class="flex items-center gap-3 cursor-pointer"
+            onclick="switchTab('dashboard')"
+          >
+            <img
+              src="{{ url_for('static', filename='nexus-clean-mark.jpg') }}"
+              alt="Nexus Clean"
+              class="h-12 w-10 object-contain shrink-0"
+            />
+            <div class="overflow-hidden">
+              <h1
+                class="font-extrabold text-lg text-slate-800 tracking-tight leading-none truncate"
+                id="sidebarOutletTitle"
+              >
+                NEXUS
+              </h1>
+              <span
+                class="text-[10px] font-semibold tracking-wider text-nexus-blueDark uppercase"
+                >Admin Dashboard</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="p-4 space-y-1.5" id="sidebarNav">
+          <button
+            onclick="switchTab('dashboard')"
+            id="nav-dashboard"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition bg-nexus-blueLight text-nexus-navy"
+          >
+            <i
+              class="fa-solid fa-chart-pie text-nexus-blueDark text-base w-5 text-center"
+            ></i>
+            <span>Dashboard</span>
+          </button>
+          <button
+            onclick="switchTab('orders')"
+            id="nav-orders"
+            class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-medium text-sm transition relative group"
+          >
+            <div class="flex items-center gap-3">
+              <i
+                class="fa-solid fa-box text-slate-400 text-base w-5 text-center group-hover:text-slate-600 transition-colors"
+              ></i>
+              <span>Kelola Pesanan</span>
+            </div>
+            <span
+              class="bg-nexus-blue text-white text-xs font-bold px-2 py-0.5 rounded-full absolute right-4"
+              id="sidebarBadgeCount"
+              >0</span
+            >
+          </button>
+          <button
+            onclick="switchTab('services')"
+            id="nav-services"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-medium text-sm transition group"
+          >
+            <i
+              class="fa-solid fa-list-check text-slate-400 text-base w-5 text-center group-hover:text-slate-600 transition-colors"
+            ></i>
+            <span>Katalog Layanan</span>
+          </button>
+          <button
+            onclick="switchTab('customers')"
+            id="nav-customers"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-medium text-sm transition group"
+          >
+            <i
+              class="fa-solid fa-users text-slate-400 text-base w-5 text-center group-hover:text-slate-600 transition-colors"
+            ></i>
+            <span>Data Pelanggan</span>
+          </button>
+          <button
+            onclick="switchTab('settings')"
+            id="nav-settings"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-medium text-sm transition group"
+          >
+            <i
+              class="fa-solid fa-gear text-slate-400 text-base w-5 text-center group-hover:text-slate-600 transition-colors"
+            ></i>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- System Profile Footer (Realtime Updated) -->
+      <div class="p-4 border-t border-slate-100">
+        <div class="p-3 bg-slate-50 rounded-xl flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-nexus-blue text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden relative"
+          >
+            <img
+              id="sidebarAdminAvatarImg"
+              src=""
+              alt="Admin"
+              class="w-full h-full object-cover hidden"
+            />
+            <span id="sidebarAvatarText">AD</span>
+          </div>
+          <div class="overflow-hidden">
+            <p
+              class="text-xs font-bold text-slate-800 truncate"
+              id="sidebarAdminName"
+            >
+              Sarah Jenkins
+            </p>
+            <p
+              class="text-[11px] text-slate-400 truncate"
+              id="sidebarAdminEmail"
+            >
+              admin@nexus.id
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+      <!-- HEADER TOP BAR (Realtime Updated) -->
+      <header
+        class="h-20 bg-white border-b border-slate-100 px-6 flex items-center justify-between z-10"
+      >
+        <div class="flex items-center gap-4">
+          <button class="md:hidden text-slate-500 text-xl">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="relative w-64 lg:w-96">
+            <i
+              class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"
+            ></i>
+            <input
+              type="text"
+              id="globalSearchInput"
+              onkeyup="handleGlobalSearch()"
+              placeholder="Cari ID Pesanan, Pelanggan, atau Layanan..."
+              class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-nexus-blue focus:ring-2 focus:ring-nexus-blue/20 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <button
+              onclick="showToast('Sistem sinkronisasi realtime aktif.', 'info')"
+              class="w-10 h-10 rounded-xl bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-500 relative transition"
+            >
+              <i class="fa-regular fa-bell text-base"></i>
+              <span
+                class="w-2 h-2 rounded-full bg-emerald-500 absolute top-2.5 right-2.5"
+              ></span>
+            </button>
+          </div>
+          <div
+            class="flex items-center gap-3 pl-2 border-l border-slate-100 cursor-pointer"
+            onclick="switchTab('settings')"
+          >
+            <img
+              id="headerAdminAvatarImg"
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+              alt="Admin Avatar"
+              class="w-10 h-10 rounded-xl object-cover border border-nexus-blue/40"
+            />
+            <div class="hidden sm:block text-left">
+              <p
+                class="text-xs font-bold text-slate-800 leading-tight"
+                id="headerAdminName"
+              >
+                Sarah Jenkins
+              </p>
+              <p class="text-[10px] text-slate-400" id="headerAdminRole">
+                Head of Operations
+              </p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLABLE CONTENT -->
+      <main class="flex-1 overflow-y-auto p-6 custom-scrollbar bg-slate-50">
+        <!-- TAB 1: DASHBOARD OVERVIEW -->
+        <div id="tab-dashboard" class="tab-content active space-y-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-xl font-bold text-slate-800">Dashboard Utama</h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Ringkasan operasional dan statistik layanan NEXUS hari ini.
+              </p>
+            </div>
+            <button
+              onclick="openOrderModal()"
+              class="px-4 py-2 rounded-xl bg-nexus-blue hover:bg-nexus-blueDark text-white text-xs font-bold transition flex items-center gap-2 shadow-md shadow-nexus-blue/30"
+            >
+              <i class="fa-solid fa-plus"></i> Tambah Pesanan Baru
+            </button>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div
+              class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-xs font-medium text-slate-400">Total Pesanan</p>
+                <h3
+                  class="text-2xl font-extrabold text-slate-800 mt-1"
+                  id="dashTotalOrders"
+                >
+                  0
+                </h3>
+                <span
+                  class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1"
+                >
+                  <i class="fa-solid fa-arrow-trend-up"></i> Terhitung otomatis
+                </span>
+              </div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-nexus-blueLight text-nexus-blueDark flex items-center justify-center text-xl font-bold"
+              >
+                <i class="fa-solid fa-boxes-packing"></i>
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-xs font-medium text-slate-400">
+                  Sedang Diproses
+                </p>
+                <h3
+                  class="text-2xl font-extrabold text-slate-800 mt-1"
+                  id="dashProcessingOrders"
+                >
+                  0
+                </h3>
+                <span
+                  class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 mt-1"
+                >
+                  <i class="fa-regular fa-clock"></i> Dalam pengerjaan
+                </span>
+              </div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-xl font-bold"
+              >
+                <i class="fa-solid fa-arrows-spin"></i>
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-xs font-medium text-slate-400">
+                  Pesanan Selesai
+                </p>
+                <h3
+                  class="text-2xl font-extrabold text-slate-800 mt-1"
+                  id="dashCompletedOrders"
+                >
+                  0
+                </h3>
+                <span
+                  class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1"
+                >
+                  <i class="fa-solid fa-circle-check"></i> Siap Diambil/Kirim
+                </span>
+              </div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-xl font-bold"
+              >
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between"
+            >
+              <div>
+                <p class="text-xs font-medium text-slate-400">Total Omset</p>
+                <h3
+                  class="text-2xl font-extrabold text-slate-800 mt-1"
+                  id="dashTotalRevenue"
+                >
+                  Rp 0
+                </h3>
+                <span
+                  class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1"
+                >
+                  <i class="fa-solid fa-wallet"></i> Terhitung realtime
+                </span>
+              </div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center text-xl font-bold"
+              >
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity & Workshop Capacity -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div
+              class="lg:col-span-2 bg-white rounded-2xl border border-slate-100 p-5 shadow-sm"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold text-slate-800">
+                  Pesanan Perlu Pengerjaan Cepat
+                </h3>
+                <button
+                  onclick="switchTab('orders')"
+                  class="text-xs font-bold text-nexus-blueDark hover:underline"
+                >
+                  Lihat Semua <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr
+                      class="text-slate-400 border-b border-slate-100 text-[11px] font-bold uppercase"
+                    >
+                      <th class="py-2.5">ID</th>
+                      <th class="py-2.5">Pelanggan</th>
+                      <th class="py-2.5">Layanan</th>
+                      <th class="py-2.5">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    id="dashRecentOrdersTable"
+                    class="divide-y divide-slate-100"
+                  >
+                    <!-- Dynamic content -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Workshop Capacity -->
+            <div
+              class="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-bold text-slate-800">
+                    Kapasitas Workshop Today
+                  </h3>
+                  <button
+                    onclick="openCapacityModal()"
+                    class="text-[11px] font-bold text-nexus-blueDark bg-nexus-blueLight px-2.5 py-1 rounded-lg hover:bg-nexus-blue hover:text-white transition"
+                  >
+                    <i class="fa-solid fa-pen mr-1"></i> Edit
+                  </button>
+                </div>
+
+                <div class="space-y-3 text-xs">
+                  <div>
+                    <div
+                      class="flex justify-between font-semibold text-slate-700 mb-1"
+                    >
+                      <span>Rak Pengeringan Shoes</span>
+                      <span id="capDryingText">75%</span>
+                    </div>
+                    <div
+                      class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"
+                    >
+                      <div
+                        id="capDryingBar"
+                        class="h-full bg-nexus-blue rounded-full transition-all duration-300"
+                        style="width: 75%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div
+                      class="flex justify-between font-semibold text-slate-700 mb-1"
+                    >
+                      <span>Antrean Unyellowing UV</span>
+                      <span id="capUnyellowingText">40%</span>
+                    </div>
+                    <div
+                      class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"
+                    >
+                      <div
+                        id="capUnyellowingBar"
+                        class="h-full bg-amber-400 rounded-full transition-all duration-300"
+                        style="width: 40%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div
+                      class="flex justify-between font-semibold text-slate-700 mb-1"
+                    >
+                      <span>Slot Express 1 Day</span>
+                      <span id="capExpressText">90%</span>
+                    </div>
+                    <div
+                      class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"
+                    >
+                      <div
+                        id="capExpressBar"
+                        class="h-full bg-rose-400 rounded-full transition-all duration-300"
+                        style="width: 90%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="p-3 bg-nexus-blueLight rounded-xl mt-6 flex items-center gap-3"
+              >
+                <i
+                  class="fa-solid fa-circle-info text-nexus-blueDark text-lg"
+                ></i>
+                <p class="text-[11px] text-slate-600">
+                  Seluruh data tersimpan otomatis di sistem.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: KELOLA PESANAN (ORDERS) -->
+        <div id="tab-orders" class="tab-content space-y-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-xl font-bold text-slate-800">
+                Daftar Kelola Pesanan
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Kelola status pengerjaan laundry sepatu NEXUS secara realtime.
+              </p>
+            </div>
+            <button
+              onclick="openOrderModal()"
+              class="px-4 py-2 rounded-xl bg-nexus-blue hover:bg-nexus-blueDark text-white text-xs font-bold transition flex items-center gap-2 shadow-md shadow-nexus-blue/30"
+            >
+              <i class="fa-solid fa-plus"></i> Tambah Pesanan Baru
+            </button>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
+          >
+            <div
+              class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div
+                class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 custom-scrollbar"
+              >
+                <button
+                  onclick="setFilter('all')"
+                  id="filter-all"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-nexus-navy text-white transition whitespace-nowrap"
+                >
+                  Semua Pesanan
+                </button>
+                <button
+                  onclick="setFilter('Diproses')"
+                  id="filter-Diproses"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition whitespace-nowrap"
+                >
+                  Diproses
+                </button>
+                <button
+                  onclick="setFilter('Selesai')"
+                  id="filter-Selesai"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition whitespace-nowrap"
+                >
+                  Selesai
+                </button>
+                <button
+                  onclick="setFilter('Menunggu Pembayaran')"
+                  id="filter-Menunggu Pembayaran"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition whitespace-nowrap"
+                >
+                  Menunggu Pembayaran
+                </button>
+                <button
+                  onclick="setFilter('Dibatalkan')"
+                  id="filter-Dibatalkan"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition whitespace-nowrap"
+                >
+                  Dibatalkan
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr
+                    class="bg-slate-50/70 border-b border-slate-100 text-[11px] font-bold text-slate-400 uppercase tracking-wider"
+                  >
+                    <th class="py-4 px-6">ID Pesanan</th>
+                    <th class="py-4 px-6">Pelanggan</th>
+                    <th class="py-4 px-6">Layanan</th>
+                    <th class="py-4 px-6">Bahan Sepatu</th>
+                    <th class="py-4 px-6">Status Pengerjaan</th>
+                    <th class="py-4 px-6">Tanggal</th>
+                    <th class="py-4 px-6 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="ordersTableBody"
+                  class="divide-y divide-slate-100 text-xs"
+                >
+                  <!-- Dynamic Content -->
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              class="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500"
+            >
+              <p>
+                Menampilkan
+                <span class="font-bold text-slate-800" id="showingCount"
+                  >0</span
+                >
+                dari
+                <span class="font-bold text-slate-800" id="totalCount">0</span>
+                data pesanan
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: KATALOG LAYANAN (SERVICES) -->
+        <div id="tab-services" class="tab-content space-y-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-xl font-bold text-slate-800">
+                Katalog Layanan Treatment NEXUS
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Kelola daftar treatment, harga, dan status aktif layanan.
+              </p>
+            </div>
+            <button
+              onclick="openServiceModal()"
+              class="px-4 py-2 rounded-xl bg-nexus-blue hover:bg-nexus-blueDark text-white text-xs font-bold transition flex items-center gap-2 shadow-md shadow-nexus-blue/30"
+            >
+              <i class="fa-solid fa-plus"></i> Tambah Layanan Baru
+            </button>
+          </div>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            id="servicesGridContainer"
+          >
+            <!-- Dynamic Service Cards -->
+          </div>
+        </div>
+
+        <!-- TAB 4: DATA PELANGGAN (CUSTOMERS) -->
+        <div id="tab-customers" class="tab-content space-y-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-xl font-bold text-slate-800">
+                Data Pelanggan Terdaftar
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Riwayat pelanggan, total transaksi, dan kontak WhatsApp.
+              </p>
+            </div>
+            <button
+              onclick="openCustomerModal()"
+              class="px-4 py-2 rounded-xl bg-nexus-blue hover:bg-nexus-blueDark text-white text-xs font-bold transition flex items-center gap-2 shadow-md shadow-nexus-blue/30"
+            >
+              <i class="fa-solid fa-user-plus"></i> Tambah Pelanggan
+            </button>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr
+                    class="bg-slate-50/70 border-b border-slate-100 text-[11px] font-bold text-slate-400 uppercase"
+                  >
+                    <th class="py-4 px-6">Pelanggan</th>
+                    <th class="py-4 px-6">Kontak WhatsApp</th>
+                    <th class="py-4 px-6">Total Cuci</th>
+                    <th class="py-4 px-6">Total Transaksi</th>
+                    <th class="py-4 px-6 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="customersTableBody"
+                  class="divide-y divide-slate-100"
+                >
+                  <!-- Dynamic Customers -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: PENGATURAN (SETTINGS - LIVE EDITABLE) -->
+        <div id="tab-settings" class="tab-content space-y-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">
+              Pengaturan Toko & Profil Admin
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Semua perubahan pada form ini akan langsung ter-update secara
+              realtime di seluruh layar.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div
+              class="lg:col-span-2 bg-white rounded-2xl border border-slate-100 p-6 shadow-sm space-y-4"
+            >
+              <h3 class="text-sm font-bold text-slate-800 border-b pb-3">
+                Form Profil Admin & Outlet Toko
+              </h3>
+              <form onsubmit="saveSettings(event)" class="space-y-4 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-slate-500 font-semibold mb-1"
+                      >Nama Lengkap Admin *</label
+                    >
+                    <input
+                      type="text"
+                      id="settingAdminName"
+                      oninput="updateAdminProfileLive()"
+                      required
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-slate-500 font-semibold mb-1"
+                      >Email Operasional *</label
+                    >
+                    <input
+                      type="email"
+                      id="settingAdminEmail"
+                      oninput="updateAdminProfileLive()"
+                      required
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-slate-500 font-semibold mb-1"
+                      >Jabatan / Role Admin *</label
+                    >
+                    <input
+                      type="text"
+                      id="settingAdminRole"
+                      oninput="updateAdminProfileLive()"
+                      required
+                      placeholder="Contoh: Head of Operations"
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-slate-500 font-semibold mb-1"
+                      >URL Foto Profil Avatar</label
+                    >
+                    <input
+                      type="url"
+                      id="settingAdminAvatar"
+                      oninput="updateAdminProfileLive()"
+                      placeholder="https://..."
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-slate-500 font-semibold mb-1"
+                      >Nama Outlet NEXUS *</label
+                    >
+                    <input
+                      type="text"
+                      id="settingOutletName"
+                      oninput="updateAdminProfileLive()"
+                      required
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-slate-500 font-semibold mb-1"
+                      >Jam Operasional Toko</label
+                    >
+                    <input
+                      type="text"
+                      id="settingStoreHours"
+                      required
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-slate-500 font-semibold mb-1"
+                    >Alamat Outlet Workshop</label
+                  >
+                  <textarea
+                    id="settingStoreAddress"
+                    rows="2"
+                    class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+                  ></textarea>
+                </div>
+
+                <div class="pt-2 flex justify-between items-center">
+                  <button
+                    type="submit"
+                    class="px-5 py-2.5 bg-nexus-blue hover:bg-nexus-blueDark text-white font-bold rounded-xl shadow-md shadow-nexus-blue/30 transition"
+                  >
+                    Simpan Perubahan
+                  </button>
+                  <button
+                    type="button"
+                    onclick="resetToDefaultData()"
+                    class="px-4 py-2.5 bg-rose-50 text-rose-600 hover:bg-rose-100 font-bold rounded-xl transition text-xs"
+                  >
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Reset Data Demo
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div
+              class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm space-y-4 text-xs"
+            >
+              <h3 class="text-sm font-bold text-slate-800 border-b pb-3">
+                Status Sistem NEXUS
+              </h3>
+              <div class="flex justify-between items-center py-1">
+                <span class="text-slate-500">Versi Sistem:</span>
+                <span class="font-bold text-slate-800"
+                  >v3.1 (Live Profile Edit)</span
+                >
+              </div>
+              <div class="flex justify-between items-center py-1">
+                <span class="text-slate-500">Penyimpanan:</span>
+                <span class="text-emerald-600 font-bold"
+                  ><i class="fa-solid fa-circle text-[8px] mr-1"></i> Realtime
+                  LocalStorage</span
+                >
+              </div>
+              <div class="flex justify-between items-center py-1">
+                <span class="text-slate-500">Live Typing Profile:</span>
+                <span class="font-bold text-emerald-600">Aktif</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- MODAL 1: DETAIL ORDER -->
+    <div
+      id="detailModal"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-md w-full mx-4 overflow-hidden shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-200"
+        id="detailModalContent"
+      >
+        <div
+          class="bg-nexus-blueLight p-6 flex items-center justify-between border-b border-nexus-blue/20"
+        >
+          <div>
+            <span
+              class="text-[10px] font-bold text-nexus-blueDark uppercase tracking-wider"
+              >Detail Transaksi</span
+            >
+            <h3 class="text-lg font-extrabold text-slate-800" id="modalOrderId">
+              #NX-0000
+            </h3>
+          </div>
+          <button
+            onclick="closeModal('detailModal')"
+            class="w-8 h-8 rounded-full bg-white text-slate-400 hover:text-slate-600 flex items-center justify-center transition"
+          >
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <div class="p-6 space-y-4 text-xs">
+          <div
+            class="grid grid-cols-2 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100"
+          >
+            <div>
+              <p class="text-slate-400 text-[11px]">Pelanggan</p>
+              <p
+                class="font-bold text-slate-800 text-sm mt-0.5"
+                id="modalCustomerName"
+              >
+                -
+              </p>
+              <p class="text-slate-400 text-[10px]" id="modalCustomerPhone">
+                -
+              </p>
+            </div>
+            <div>
+              <p class="text-slate-400 text-[11px]">Tanggal Order</p>
+              <p class="font-bold text-slate-800 mt-0.5" id="modalOrderDate">
+                -
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-bold text-slate-700">Rincian Sepatu & Layanan</p>
+            <div
+              class="flex justify-between items-center py-2 border-b border-slate-100"
+            >
+              <span class="text-slate-500">Paket Layanan:</span>
+              <span class="font-semibold text-slate-800" id="modalService"
+                >-</span
+              >
+            </div>
+            <div
+              class="flex justify-between items-center py-2 border-b border-slate-100"
+            >
+              <span class="text-slate-500">Bahan Sepatu:</span>
+              <span class="font-semibold text-slate-800" id="modalMaterial"
+                >-</span
+              >
+            </div>
+            <div
+              class="flex justify-between items-center py-2 border-b border-slate-100"
+            >
+              <span class="text-slate-500">Biaya Total:</span>
+              <span class="font-bold text-slate-800 text-sm" id="modalPrice"
+                >Rp 0</span
+              >
+            </div>
+          </div>
+
+          <div>
+            <p class="font-bold text-slate-700 mb-1">Catatan Tambahan</p>
+            <p
+              class="p-3 bg-amber-50/60 border border-amber-100 text-amber-800 rounded-xl text-[11px]"
+              id="modalNotes"
+            >
+              -
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+          <button
+            onclick="closeModal('detailModal')"
+            class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: TAMBAH / EDIT PESANAN -->
+    <div
+      id="orderModal"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-lg w-full mx-4 overflow-hidden shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-200"
+        id="orderModalContent"
+      >
+        <div
+          class="bg-nexus-blue p-6 flex items-center justify-between text-white"
+        >
+          <div>
+            <h3 class="text-lg font-extrabold" id="orderModalTitle">
+              Input Pesanan Laundry Baru
+            </h3>
+            <p class="text-xs opacity-90">
+              Masukkan atau perbarui data pemesanan pelanggan.
+            </p>
+          </div>
+          <button
+            onclick="closeModal('orderModal')"
+            class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition"
+          >
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <form onsubmit="handleSaveOrder(event)" class="p-6 space-y-4 text-xs">
+          <input type="hidden" id="orderEditId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-slate-500 font-semibold mb-1"
+                >Nama Pelanggan *</label
+              >
+              <input
+                type="text"
+                id="orderCustName"
+                required
+                placeholder="Contoh: Andi Wijaya"
+                class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+              />
+            </div>
+            <div>
+              <label class="block text-slate-500 font-semibold mb-1"
+                >Nomor WhatsApp *</label
+              >
+              <input
+                type="text"
+                id="orderCustPhone"
+                required
+                placeholder="0812-xxxx-xxxx"
+                class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-slate-500 font-semibold mb-1"
+                >Layanan Care *</label
+              >
+              <select
+                id="orderServiceSelect"
+                onchange="autoFillOrderPrice()"
+                class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue font-medium"
+              ></select>
+            </div>
+            <div>
+              <label class="block text-slate-500 font-semibold mb-1"
+                >Bahan Sepatu *</label
+              >
+              <select
+                id="orderMaterialSelect"
+                class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue font-medium"
+              >
+                <option>Canvas / Mesh</option>
+                <option>Leather</option>
+                <option>Suede / Nubuck</option>
+                <option>Karet / Rubber</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-slate-500 font-semibold mb-1"
+                >Biaya Layanan (Rp) *</label
+              >
+              <input
+                type="number"
+                id="orderPriceInput"
+                required
+                class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue font-bold text-slate-800"
+              />
+            </div>
+            <div>
+              <label class="block text-slate-500 font-semibold mb-1"
+                >Status Pengerjaan</label
+              >
+              <select
+                id="orderStatusSelect"
+                class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue font-semibold"
+              >
+                <option value="Diproses">⏳ Diproses</option>
+                <option value="Selesai">✅ Selesai</option>
+                <option value="Menunggu Pembayaran">
+                  💳 Menunggu Pembayaran
+                </option>
+                <option value="Dibatalkan">❌ Dibatalkan</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-500 font-semibold mb-1"
+              >Catatan Kondisi Sepatu</label
+            >
+            <textarea
+              id="orderNotesInput"
+              rows="2"
+              placeholder="Catatan noda, goresan, atau instruksi khusus..."
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+            ></textarea>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+            <button
+              type="button"
+              onclick="closeModal('orderModal')"
+              class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold hover:bg-slate-200 transition"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2 rounded-xl bg-nexus-blue hover:bg-nexus-blueDark text-white font-bold transition shadow-md shadow-nexus-blue/30"
+            >
+              Simpan Pesanan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 3: TAMBAH / EDIT KATALOG LAYANAN -->
+    <div
+      id="serviceModal"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-md w-full mx-4 overflow-hidden shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-200"
+        id="serviceModalContent"
+      >
+        <div
+          class="bg-nexus-blue p-6 flex items-center justify-between text-white"
+        >
+          <h3 class="text-lg font-extrabold" id="serviceModalTitle">
+            Tambah Layanan Treatment
+          </h3>
+          <button
+            onclick="closeModal('serviceModal')"
+            class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition"
+          >
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <form onsubmit="handleSaveService(event)" class="p-6 space-y-4 text-xs">
+          <input type="hidden" id="serviceEditId" />
+          <div>
+            <label class="block text-slate-500 font-semibold mb-1"
+              >Nama Layanan Treatment *</label
+            >
+            <input
+              type="text"
+              id="serviceNameInput"
+              required
+              placeholder="Contoh: Deep Cleaning"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+            />
+          </div>
+          <div>
+            <label class="block text-slate-500 font-semibold mb-1"
+              >Harga Layanan (Rp) *</label
+            >
+            <input
+              type="number"
+              id="servicePriceInput"
+              required
+              placeholder="65000"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+            />
+          </div>
+          <div>
+            <label class="block text-slate-500 font-semibold mb-1"
+              >Deskripsi Treatment *</label
+            >
+            <textarea
+              id="serviceDescInput"
+              required
+              rows="2"
+              placeholder="Jelaskan detail cakupan pembersihan..."
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+            ></textarea>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <input
+              type="checkbox"
+              id="serviceActiveInput"
+              checked
+              class="w-4 h-4 rounded text-nexus-blue focus:ring-nexus-blue"
+            />
+            <label for="serviceActiveInput" class="font-semibold text-slate-700"
+              >Status Layanan Aktif</label
+            >
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+            <button
+              type="button"
+              onclick="closeModal('serviceModal')"
+              class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold hover:bg-slate-200 transition"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2 rounded-xl bg-nexus-blue hover:bg-nexus-blueDark text-white font-bold transition shadow-md shadow-nexus-blue/30"
+            >
+              Simpan Layanan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 4: TAMBAH / EDIT PELANGGAN -->
+    <div
+      id="customerModal"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-md w-full mx-4 overflow-hidden shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-200"
+        id="customerModalContent"
+      >
+        <div
+          class="bg-nexus-blue p-6 flex items-center justify-between text-white"
+        >
+          <h3 class="text-lg font-extrabold" id="customerModalTitle">
+            Tambah Pelanggan Baru
+          </h3>
+          <button
+            onclick="closeModal('customerModal')"
+            class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition"
+          >
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <form
+          onsubmit="handleSaveCustomer(event)"
+          class="p-6 space-y-4 text-xs"
+        >
+          <input type="hidden" id="customerEditIndex" />
+          <div>
+            <label class="block text-slate-500 font-semibold mb-1"
+              >Nama Pelanggan *</label
+            >
+            <input
+              type="text"
+              id="custNameInput"
+              required
+              placeholder="Contoh: Riyan Pratama"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+            />
+          </div>
+          <div>
+            <label class="block text-slate-500 font-semibold mb-1"
+              >Nomor WhatsApp *</label
+            >
+            <input
+              type="text"
+              id="custPhoneInput"
+              required
+              placeholder="0812-xxxx-xxxx"
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+            />
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+            <button
+              type="button"
+              onclick="closeModal('customerModal')"
+              class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold hover:bg-slate-200 transition"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2 rounded-xl bg-nexus-blue hover:bg-nexus-blueDark text-white font-bold transition shadow-md shadow-nexus-blue/30"
+            >
+              Simpan Data
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 5: EDIT KAPASITAS WORKSHOP -->
+    <div
+      id="capacityModal"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-sm w-full mx-4 overflow-hidden shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-200"
+        id="capacityModalContent"
+      >
+        <div
+          class="bg-nexus-blue p-6 flex items-center justify-between text-white"
+        >
+          <h3 class="text-lg font-extrabold">Edit Kapasitas Workshop</h3>
+          <button
+            onclick="closeModal('capacityModal')"
+            class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition"
+          >
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <form
+          onsubmit="handleSaveCapacity(event)"
+          class="p-6 space-y-4 text-xs"
+        >
+          <div>
+            <label class="block text-slate-500 font-semibold mb-1"
+              >Rak Pengeringan Shoes (%)</label
+            >
+            <input
+              type="number"
+              min="0"
+              max="100"
+              id="inputCapDrying"
+              required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+            />
+          </div>
+          <div>
+            <label class="block text-slate-500 font-semibold mb-1"
+              >Antrean Unyellowing UV (%)</label
+            >
+            <input
+              type="number"
+              min="0"
+              max="100"
+              id="inputCapUnyellowing"
+              required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+            />
+          </div>
+          <div>
+            <label class="block text-slate-500 font-semibold mb-1"
+              >Slot Express 1 Day (%)</label
+            >
+            <input
+              type="number"
+              min="0"
+              max="100"
+              id="inputCapExpress"
+              required
+              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-nexus-blue"
+            />
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+            <button
+              type="button"
+              onclick="closeModal('capacityModal')"
+              class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold hover:bg-slate-200 transition"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2 rounded-xl bg-nexus-blue hover:bg-nexus-blueDark text-white font-bold transition shadow-md shadow-nexus-blue/30"
+            >
+              Update Kapasitas
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT DATABASE & LOCAL SETTINGS LOGIC -->
+    <script>
+      const initialServices = [
+        {
+          id: "S1",
+          name: "Fast Cleaning",
+          price: 40000,
+          desc: "Pembersihan permukaan luar (upper & midsole) dalam kurun waktu cepat.",
+          active: true,
+        },
+        {
+          id: "S2",
+          name: "Deep Cleaning",
+          price: 65000,
+          desc: "Pembersihan menyeluruh luar, dalam (insole & laces) hingga bagian terbawah (outsole).",
+          active: true,
+        },
+        {
+          id: "S3",
+          name: "Unyellowing Treatment",
+          price: 85000,
+          desc: "Penghilangan efek oksidasi kuning pada sole karet menjadi cerah kembali.",
+          active: true,
+        },
+        {
+          id: "S4",
+          name: "Express 1-Day Cleaning",
+          price: 75000,
+          desc: "Layanan cuci kilat selesai dalam 24 jam dengan rak pengering UV khusus.",
+          active: true,
+        },
+        {
+          id: "S5",
+          name: "Treatment Suede & Leather",
+          price: 90000,
+          desc: "Perawatan khusus bahan peka air dengan conditioner pewarna protektif.",
+          active: true,
+        },
+      ];
+
+      const initialCapacity = { drying: 75, unyellowing: 40, express: 90 };
+      const initialSettings = {
+        adminName: "Sarah Jenkins",
+        adminEmail: "admin@nexus.id",
+        adminRole: "Head of Operations",
+        adminAvatar:
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
+        outletName: "NEXUS Shoe Care - Central Branch",
+        storeHours: "09.00 - 20.00 WIB",
+        storeAddress: "Jl. Raya Boulevard No. 42, Jakarta Selatan",
+      };
+
+      // Orders and customers are loaded from the database.
+      let orders = [];
+      let services =
+        JSON.parse(localStorage.getItem("nexus_services")) || initialServices;
+      let customers = [];
+      let capacity =
+        JSON.parse(localStorage.getItem("nexus_capacity")) || initialCapacity;
+      let settings =
+        JSON.parse(localStorage.getItem("nexus_settings")) || initialSettings;
+
+      let currentFilter = "all";
+
+      function saveDataToStorage() {
+        localStorage.setItem("nexus_services", JSON.stringify(services));
+        localStorage.setItem("nexus_capacity", JSON.stringify(capacity));
+        localStorage.setItem("nexus_settings", JSON.stringify(settings));
+      }
+
+      function resetToDefaultData() {
+        if (
+          confirm(
+            "Apakah kamu yakin ingin me-reset semua data ke settingan awal demo?",
+          )
+        ) {
+          localStorage.clear();
+          location.reload();
+        }
+      }
+
+      // TAB SYSTEM
+      function switchTab(tabName) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((tab) => tab.classList.remove("active"));
+        document.querySelectorAll("#sidebarNav button").forEach((btn) => {
+          btn.className =
+            "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-medium text-sm transition group";
+        });
+
+        const activeTab = document.getElementById(`tab-${tabName}`);
+        if (activeTab) activeTab.classList.add("active");
+
+        const activeNavBtn = document.getElementById(`nav-${tabName}`);
+        if (activeNavBtn) {
+          activeNavBtn.className =
+            "w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition bg-nexus-blueLight text-nexus-navy group";
+        }
+
+        if (tabName === "dashboard") renderDashboard();
+        if (tabName === "orders") renderOrders();
+        if (tabName === "services") renderServices();
+        if (tabName === "customers") renderCustomers();
+      }
+
+      // REALTIME LIVE TYPING FOR ADMIN PROFILE & STORE SETTINGS
+      function updateAdminProfileLive() {
+        const name =
+          document.getElementById("settingAdminName").value || "Admin";
+        const email =
+          document.getElementById("settingAdminEmail").value ||
+          "admin@nexus.id";
+        const role =
+          document.getElementById("settingAdminRole").value ||
+          "Head of Operations";
+        const avatarUrl = document.getElementById("settingAdminAvatar").value;
+        const outlet =
+          document.getElementById("settingOutletName").value || "NEXUS";
+
+        // Live Update Header & Sidebar UI
+        document.getElementById("sidebarAdminName").innerText = name;
+        document.getElementById("headerAdminName").innerText = name;
+        document.getElementById("sidebarAdminEmail").innerText = email;
+        document.getElementById("headerAdminRole").innerText = role;
+        document.getElementById("sidebarOutletTitle").innerText =
+          outlet.split("-")[0].trim() || "NEXUS";
+
+        const headerImg = document.getElementById("headerAdminAvatarImg");
+        const sidebarImg = document.getElementById("sidebarAdminAvatarImg");
+        const sidebarText = document.getElementById("sidebarAvatarText");
+
+        if (avatarUrl && avatarUrl.trim() !== "") {
+          headerImg.src = avatarUrl;
+          sidebarImg.src = avatarUrl;
+          sidebarImg.classList.remove("hidden");
+          sidebarText.classList.add("hidden");
+        } else {
+          headerImg.src =
+            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80";
+          sidebarImg.classList.add("hidden");
+          sidebarText.classList.remove("hidden");
+          const initials = name
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+          sidebarText.innerText = initials || "AD";
+        }
+      }
+
+      function loadSettingsUI() {
+        document.getElementById("settingAdminName").value =
+          settings.adminName || "";
+        document.getElementById("settingAdminEmail").value =
+          settings.adminEmail || "";
+        document.getElementById("settingAdminRole").value =
+          settings.adminRole || "";
+        document.getElementById("settingAdminAvatar").value =
+          settings.adminAvatar || "";
+        document.getElementById("settingOutletName").value =
+          settings.outletName || "";
+        document.getElementById("settingStoreHours").value =
+          settings.storeHours || "";
+        document.getElementById("settingStoreAddress").value =
+          settings.storeAddress || "";
+
+        updateAdminProfileLive();
+      }
+
+      function saveSettings(e) {
+        e.preventDefault();
+        settings.adminName = document.getElementById("settingAdminName").value;
+        settings.adminEmail =
+          document.getElementById("settingAdminEmail").value;
+        settings.adminRole = document.getElementById("settingAdminRole").value;
+        settings.adminAvatar =
+          document.getElementById("settingAdminAvatar").value;
+        settings.outletName =
+          document.getElementById("settingOutletName").value;
+        settings.storeHours =
+          document.getElementById("settingStoreHours").value;
+        settings.storeAddress = document.getElementById(
+          "settingStoreAddress",
+        ).value;
+
+        saveDataToStorage();
+        updateAdminProfileLive();
+        showToast("Profil admin & toko berhasil disimpan!", "success");
+      }
+
+      // RENDER DASHBOARD & CAPACITY
+      function renderDashboard() {
+        const total = orders.length;
+        const diproses = orders.filter((o) => o.status === "Diproses").length;
+        const selesai = orders.filter((o) => o.status === "Selesai").length;
+        const revenue = orders
+          .filter((o) => o.status === "Selesai" || o.status === "Diproses")
+          .reduce((acc, curr) => acc + (curr.price || 0), 0);
+
+        document.getElementById("dashTotalOrders").innerText = total;
+        document.getElementById("dashProcessingOrders").innerText = diproses;
+        document.getElementById("dashCompletedOrders").innerText = selesai;
+        document.getElementById("dashTotalRevenue").innerText =
+          "Rp " + revenue.toLocaleString("id-ID");
+
+        const tbody = document.getElementById("dashRecentOrdersTable");
+        tbody.innerHTML = "";
+        orders.slice(0, 4).forEach((o) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+                    <td class="py-3 font-bold text-slate-800">${o.id}</td>
+                    <td class="py-3 text-slate-700">${o.name}</td>
+                    <td class="py-3 text-slate-500">${o.service}</td>
+                    <td class="py-3">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${o.status === "Selesai" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}">
+                            ${o.status}
+                        </span>
+                    </td>
+                `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById("capDryingText").innerText =
+          capacity.drying + "%";
+        document.getElementById("capDryingBar").style.width =
+          capacity.drying + "%";
+        document.getElementById("capUnyellowingText").innerText =
+          capacity.unyellowing + "%";
+        document.getElementById("capUnyellowingBar").style.width =
+          capacity.unyellowing + "%";
+        document.getElementById("capExpressText").innerText =
+          capacity.express + "%";
+        document.getElementById("capExpressBar").style.width =
+          capacity.express + "%";
+      }
+
+      function openCapacityModal() {
+        document.getElementById("inputCapDrying").value = capacity.drying;
+        document.getElementById("inputCapUnyellowing").value =
+          capacity.unyellowing;
+        document.getElementById("inputCapExpress").value = capacity.express;
+        openModal("capacityModal");
+      }
+
+      function handleSaveCapacity(e) {
+        e.preventDefault();
+        capacity.drying =
+          parseInt(document.getElementById("inputCapDrying").value) || 0;
+        capacity.unyellowing =
+          parseInt(document.getElementById("inputCapUnyellowing").value) || 0;
+        capacity.express =
+          parseInt(document.getElementById("inputCapExpress").value) || 0;
+        saveDataToStorage();
+        renderDashboard();
+        closeModal("capacityModal");
+        showToast("Kapasitas workshop berhasil diupdate!", "success");
+      }
+
+      // RENDER ORDERS
+      function renderOrders() {
+        const tbody = document.getElementById("ordersTableBody");
+        tbody.innerHTML = "";
+
+        const searchVal = document
+          .getElementById("globalSearchInput")
+          .value.toLowerCase();
+        const filteredOrders = orders.filter((item) => {
+          const matchesFilter =
+            currentFilter === "all" || item.status === currentFilter;
+          const matchesSearch =
+            item.id.toLowerCase().includes(searchVal) ||
+            item.name.toLowerCase().includes(searchVal) ||
+            item.service.toLowerCase().includes(searchVal);
+          return matchesFilter && matchesSearch;
+        });
+
+        if (filteredOrders.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400"><i class="fa-solid fa-inbox text-3xl mb-2 block"></i>Tidak ada data pesanan.</td></tr>`;
+        } else {
+          filteredOrders.forEach((order) => {
+            const tr = document.createElement("tr");
+            tr.className = "hover:bg-slate-50/80 transition group";
+            tr.innerHTML = `
+                        <td class="py-4 px-6 font-bold text-slate-800">${order.id}</td>
+                        <td class="py-4 px-6">
+                            <p class="font-semibold text-slate-800">${order.name}</p>
+                            <p class="text-[10px] text-slate-400">${order.phone}</p>
+                        </td>
+                        <td class="py-4 px-6">
+                            <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold text-[11px]">
+                                ${order.service}
+                            </span>
+                        </td>
+                        <td class="py-4 px-6 text-slate-600 font-medium">${order.material}</td>
+                        <td class="py-4 px-6">${getStatusDropdownHTML(order.id, order.status)}</td>
+                        <td class="py-4 px-6 text-slate-500 font-medium">${order.date}</td>
+                        <td class="py-4 px-6 text-center space-x-1">
+                            <button onclick="openDetailModal('${order.id}')" class="px-2 py-1 rounded-lg bg-nexus-blueLight text-nexus-navy font-bold hover:bg-nexus-blue hover:text-white transition"><i class="fa-solid fa-eye"></i></button>
+                            <button onclick="openOrderModal('${order.id}')" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-600 font-bold hover:bg-amber-100 transition"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deleteOrder('${order.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-500 font-bold hover:bg-rose-100 transition"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    `;
+            tbody.appendChild(tr);
+          });
+        }
+
+        document.getElementById("showingCount").innerText =
+          filteredOrders.length;
+        document.getElementById("totalCount").innerText = orders.length;
+        document.getElementById("sidebarBadgeCount").innerText = orders.filter(
+          (o) => o.status === "Diproses",
+        ).length;
+      }
+
+      function getStatusDropdownHTML(orderId, status) {
+        const statusStyles = {
+          Diproses: "bg-amber-50 text-amber-700 border-amber-200",
+          Selesai: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          "Menunggu Pembayaran": "bg-sky-50 text-sky-700 border-sky-200",
+          Dibatalkan: "bg-rose-50 text-rose-700 border-rose-200",
+        };
+        const currentStyle =
+          statusStyles[status] || "bg-slate-50 text-slate-700 border-slate-200";
+        return `
+                <select onchange="updateOrderStatus('${orderId}', this.value)" class="border rounded-lg px-2.5 py-1 text-[11px] font-bold focus:outline-none cursor-pointer transition ${currentStyle}">
+                    <option value="Diproses" ${status === "Diproses" ? "selected" : ""}>⏳ Diproses</option>
+                    <option value="Selesai" ${status === "Selesai" ? "selected" : ""}>✅ Selesai</option>
+                    <option value="Menunggu Pembayaran" ${status === "Menunggu Pembayaran" ? "selected" : ""}>💳 Menunggu Pembayaran</option>
+                    <option value="Dibatalkan" ${status === "Dibatalkan" ? "selected" : ""}>❌ Dibatalkan</option>
+                </select>
+            `;
+      }
+
+      async function updateOrderStatus(orderId, newStatus) {
+        try {
+          const response = await fetch(
+            `/api/orders/${encodeURIComponent(orderId)}/status`,
+            {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: newStatus }),
+            },
+          );
+          if (!response.ok)
+            throw new Error("Gagal memperbarui status pesanan di server.");
+
+          await fetchDataFromDatabase();
+          showToast(`Status ${orderId} diperbarui ke ${newStatus}`, "success");
+        } catch (error) {
+          console.error("Gagal memperbarui status pesanan:", error);
+          showToast(error.message, "error");
+        }
+      }
+
+      async function deleteOrder(orderId) {
+        if (confirm(`Hapus permanen pesanan ${orderId} dari database?`)) {
+          try {
+            const response = await fetch(
+              `/api/orders/${encodeURIComponent(orderId)}`,
+              { method: "DELETE" },
+            );
+            if (!response.ok)
+              throw new Error("Gagal menghapus pesanan dari server.");
+
+            await fetchDataFromDatabase();
+            showToast(`Pesanan ${orderId} dihapus dari database.`, "info");
+          } catch (error) {
+            console.error("Gagal menghapus pesanan:", error);
+            showToast(error.message, "error");
+          }
+        }
+      }
+
+      function setFilter(filterName) {
+        currentFilter = filterName;
+        [
+          "all",
+          "Diproses",
+          "Selesai",
+          "Menunggu Pembayaran",
+          "Dibatalkan",
+        ].forEach((f) => {
+          const btn = document.getElementById(`filter-${f}`);
+          if (btn)
+            btn.className =
+              f === filterName
+                ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-nexus-navy text-white transition whitespace-nowrap shadow-sm"
+                : "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition whitespace-nowrap";
+        });
+        renderOrders();
+      }
+
+      // ORDER MODAL (CREATE & EDIT)
+      function openOrderModal(editId = null) {
+        populateServiceDropdown();
+        if (editId) {
+          const item = orders.find((o) => o.id === editId);
+          if (!item) return;
+          document.getElementById("orderModalTitle").innerText =
+            `Edit Pesanan #${item.id}`;
+          document.getElementById("orderEditId").value = item.id;
+          document.getElementById("orderCustName").value = item.name;
+          document.getElementById("orderCustPhone").value = item.phone;
+          document.getElementById("orderServiceSelect").value = item.service;
+          document.getElementById("orderMaterialSelect").value = item.material;
+          document.getElementById("orderPriceInput").value = item.price;
+          document.getElementById("orderStatusSelect").value = item.status;
+          document.getElementById("orderNotesInput").value = item.notes || "";
+        } else {
+          document.getElementById("orderModalTitle").innerText =
+            "Input Pesanan Laundry Baru";
+          document.getElementById("orderEditId").value = "";
+          document.getElementById("orderCustName").value = "";
+          document.getElementById("orderCustPhone").value = "";
+          document.getElementById("orderMaterialSelect").selectedIndex = 0;
+          document.getElementById("orderStatusSelect").value = "Diproses";
+          document.getElementById("orderNotesInput").value = "";
+          autoFillOrderPrice();
+        }
+        openModal("orderModal");
+      }
+
+      function populateServiceDropdown() {
+        const select = document.getElementById("orderServiceSelect");
+        select.innerHTML = "";
+        services
+          .filter((s) => s.active)
+          .forEach((s) => {
+            const opt = document.createElement("option");
+            opt.value = s.name;
+            opt.dataset.price = s.price;
+            opt.innerText = `${s.name} (Rp ${s.price.toLocaleString("id-ID")})`;
+            select.appendChild(opt);
+          });
+      }
+
+      function autoFillOrderPrice() {
+        const select = document.getElementById("orderServiceSelect");
+        const selectedOpt = select.options[select.selectedIndex];
+        if (selectedOpt && selectedOpt.dataset.price) {
+          document.getElementById("orderPriceInput").value =
+            selectedOpt.dataset.price;
+        }
+      }
+
+      async function handleSaveOrder(e) {
+        e.preventDefault();
+        if (document.getElementById("orderEditId").value) {
+          showToast(
+            "Pengeditan detail pesanan belum tersedia melalui API database.",
+            "error",
+          );
+          return;
+        }
+
+        const name = document.getElementById("orderCustName").value;
+        const phone = document.getElementById("orderCustPhone").value;
+        const service = document.getElementById("orderServiceSelect").value;
+        const material = document.getElementById("orderMaterialSelect").value;
+        const price =
+          parseInt(document.getElementById("orderPriceInput").value) || 0;
+        const status = document.getElementById("orderStatusSelect").value;
+        const notes = document.getElementById("orderNotesInput").value;
+
+        const newId = "NX-" + Math.floor(100000 + Math.random() * 900000);
+        const dateStr = new Date().toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+
+        try {
+          const response = await fetch("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              id: newId,
+              name,
+              phone,
+              service,
+              material,
+              status,
+              date: dateStr,
+              price,
+              qty: 1,
+              notes,
+            }),
+          });
+          if (!response.ok)
+            throw new Error("Gagal menyimpan pesanan ke server.");
+
+          closeModal("orderModal");
+          await fetchDataFromDatabase();
+          showToast("Pesanan berhasil disimpan ke database!", "success");
+        } catch (error) {
+          console.error("Gagal menyimpan pesanan:", error);
+          showToast(error.message, "error");
+        }
+      }
+
+      // KATALOG LAYANAN (FULL CRUD)
+      function renderServices() {
+        const container = document.getElementById("servicesGridContainer");
+        container.innerHTML = "";
+
+        services.forEach((s) => {
+          const card = document.createElement("div");
+          card.className =
+            "bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between";
+          card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-slate-800 text-sm">${s.name}</h3>
+                            <button onclick="toggleServiceStatus('${s.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold ${s.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-400"}">
+                                ${s.active ? "Aktif" : "Nonaktif"}
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">${s.desc}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex justify-between items-center">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">Biaya Layanan</span>
+                            <span class="text-sm font-extrabold text-slate-800">Rp ${s.price.toLocaleString("id-ID")}</span>
+                        </div>
+                        <div class="space-x-1">
+                            <button onclick="openServiceModal('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs transition">Edit</button>
+                            <button onclick="deleteService('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-500 font-bold text-xs transition"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+          container.appendChild(card);
+        });
+      }
+
+      function toggleServiceStatus(id) {
+        const s = services.find((item) => item.id === id);
+        if (s) {
+          s.active = !s.active;
+          saveDataToStorage();
+          renderServices();
+          showToast(`Status ${s.name} diperbarui.`, "info");
+        }
+      }
+
+      function openServiceModal(serviceId = null) {
+        if (serviceId) {
+          const s = services.find((item) => item.id === serviceId);
+          if (!s) return;
+          document.getElementById("serviceModalTitle").innerText =
+            "Edit Layanan Treatment";
+          document.getElementById("serviceEditId").value = s.id;
+          document.getElementById("serviceNameInput").value = s.name;
+          document.getElementById("servicePriceInput").value = s.price;
+          document.getElementById("serviceDescInput").value = s.desc;
+          document.getElementById("serviceActiveInput").checked = s.active;
+        } else {
+          document.getElementById("serviceModalTitle").innerText =
+            "Tambah Layanan Treatment Baru";
+          document.getElementById("serviceEditId").value = "";
+          document.getElementById("serviceNameInput").value = "";
+          document.getElementById("servicePriceInput").value = "";
+          document.getElementById("serviceDescInput").value = "";
+          document.getElementById("serviceActiveInput").checked = true;
+        }
+        openModal("serviceModal");
+      }
+
+      function handleSaveService(e) {
+        e.preventDefault();
+        const editId = document.getElementById("serviceEditId").value;
+        const name = document.getElementById("serviceNameInput").value;
+        const price =
+          parseInt(document.getElementById("servicePriceInput").value) || 0;
+        const desc = document.getElementById("serviceDescInput").value;
+        const active = document.getElementById("serviceActiveInput").checked;
+
+        if (editId) {
+          const s = services.find((item) => item.id === editId);
+          if (s) {
+            s.name = name;
+            s.price = price;
+            s.desc = desc;
+            s.active = active;
+          }
+        } else {
+          const newId = `S${services.length + 1}`;
+          services.push({ id: newId, name, price, desc, active });
+        }
+
+        saveDataToStorage();
+        closeModal("serviceModal");
+        renderServices();
+        showToast("Katalog layanan berhasil diperbarui!", "success");
+      }
+
+      function deleteService(id) {
+        if (confirm("Hapus layanan ini dari katalog?")) {
+          services = services.filter((s) => s.id !== id);
+          saveDataToStorage();
+          renderServices();
+          showToast("Layanan terhapus.", "info");
+        }
+      }
+
+      // DATA PELANGGAN (FULL CRUD)
+      function renderCustomers() {
+        const tbody = document.getElementById("customersTableBody");
+        tbody.innerHTML = "";
+        customers.forEach((c, index) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+                    <td class="py-4 px-6 font-bold text-slate-800">${c.name}</td>
+                    <td class="py-4 px-6 text-slate-600">${c.phone}</td>
+                    <td class="py-4 px-6 font-semibold text-slate-700">${c.totalOrders} Pasang</td>
+                    <td class="py-4 px-6 font-bold text-slate-800">Rp ${(c.totalSpent || 0).toLocaleString("id-ID")}</td>
+                    <td class="py-4 px-6 text-center space-x-1">
+                        <button onclick="openCustomerModal(${index})" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteCustomer(${index})" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-500 font-bold text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function openCustomerModal(index = null) {
+        if (index !== null) {
+          const c = customers[index];
+          document.getElementById("customerModalTitle").innerText =
+            "Edit Data Pelanggan";
+          document.getElementById("customerEditIndex").value = index;
+          document.getElementById("custNameInput").value = c.name;
+          document.getElementById("custPhoneInput").value = c.phone;
+        } else {
+          document.getElementById("customerModalTitle").innerText =
+            "Tambah Pelanggan Baru";
+          document.getElementById("customerEditIndex").value = "";
+          document.getElementById("custNameInput").value = "";
+          document.getElementById("custPhoneInput").value = "";
+        }
+        openModal("customerModal");
+      }
+
+      function handleSaveCustomer(e) {
+        e.preventDefault();
+        const indexVal = document.getElementById("customerEditIndex").value;
+        const name = document.getElementById("custNameInput").value;
+        const phone = document.getElementById("custPhoneInput").value;
+
+        if (indexVal !== "") {
+          const c = customers[parseInt(indexVal)];
+          if (c) {
+            c.name = name;
+            c.phone = phone;
+          }
+        } else {
+          customers.push({ name, phone, totalOrders: 0, totalSpent: 0 });
+        }
+
+        saveDataToStorage();
+        closeModal("customerModal");
+        renderCustomers();
+        showToast("Data pelanggan berhasil disimpan!", "success");
+      }
+
+      function deleteCustomer(index) {
+        if (confirm("Hapus data pelanggan ini?")) {
+          customers.splice(index, 1);
+          saveDataToStorage();
+          renderCustomers();
+          showToast("Pelanggan terhapus.", "info");
+        }
+      }
+
+      // DETAIL MODAL HANDLERS
+      function openDetailModal(orderId) {
+        const item = orders.find((o) => o.id === orderId);
+        if (!item) return;
+
+        document.getElementById("modalOrderId").innerText = "#" + item.id;
+        document.getElementById("modalCustomerName").innerText = item.name;
+        document.getElementById("modalCustomerPhone").innerText = item.phone;
+        document.getElementById("modalOrderDate").innerText = item.date;
+        document.getElementById("modalService").innerText = item.service;
+        document.getElementById("modalMaterial").innerText = item.material;
+        document.getElementById("modalPrice").innerText =
+          "Rp " + (item.price || 0).toLocaleString("id-ID");
+        document.getElementById("modalNotes").innerText =
+          item.notes || "Tidak ada catatan tambahan.";
+
+        openModal("detailModal");
+      }
+
+      // GLOBAL MODAL HELPERS
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        const content = modal.querySelector('div[id$="Content"]');
+        modal.classList.remove("hidden");
+        setTimeout(() => {
+          modal.classList.remove("opacity-0");
+          if (content) {
+            content.classList.remove("scale-95");
+            content.classList.add("scale-100");
+          }
+        }, 10);
+      }
+
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        const content = modal.querySelector('div[id$="Content"]');
+        modal.classList.add("opacity-0");
+        if (content) {
+          content.classList.remove("scale-100");
+          content.classList.add("scale-95");
+        }
+        setTimeout(() => {
+          modal.classList.add("hidden");
+        }, 200);
+      }
+
+      function handleGlobalSearch() {
+        renderOrders();
+      }
+
+      // TOAST NOTIFICATIONS
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+        const bgClass =
+          type === "success"
+            ? "bg-emerald-600"
+            : type === "error"
+              ? "bg-rose-600"
+              : "bg-slate-800";
+        const iconClass =
+          type === "error" ? "fa-circle-exclamation" : "fa-circle-check";
+
+        toast.className = `${bgClass} text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 transform translate-y-2 opacity-0 transition duration-300 pointer-events-auto`;
+        toast.innerHTML = `<i class="fa-solid ${iconClass}"></i> <span>${message}</span>`;
+
+        container.appendChild(toast);
+        setTimeout(
+          () => toast.classList.remove("translate-y-2", "opacity-0"),
+          10,
+        );
+        setTimeout(() => {
+          toast.classList.add("opacity-0");
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      async function fetchDataFromDatabase(showNotif = false) {
+        try {
+          const prevCount = orders.length;
+          const [resOrders, resCust] = await Promise.all([
+            fetch("/api/orders"),
+            fetch("/api/customers"),
+          ]);
+
+          if (!resOrders.ok || !resCust.ok)
+            throw new Error("Gagal memuat data pesanan dan pelanggan.");
+
+          const fetchedOrders = await resOrders.json();
+          const fetchedCustomers = await resCust.json();
+          if (!Array.isArray(fetchedOrders) || !Array.isArray(fetchedCustomers))
+            throw new Error("Format data database tidak valid.");
+
+          orders = fetchedOrders;
+          customers = fetchedCustomers;
+          renderDashboard();
+          renderOrders();
+          renderCustomers();
+
+          if (showNotif && orders.length > prevCount) {
+            showToast(
+              "🔔 Pesanan pelanggan baru masuk dari database!",
+              "success",
+            );
+          }
+        } catch (err) {
+          console.error("Gagal memuat data dari MySQL:", err);
+          throw err;
+        }
+      }
+
+      // INITIAL LOAD
+      window.onload = function () {
+        loadSettingsUI();
+        renderServices();
+        fetchDataFromDatabase(false).catch(() => {
+          showToast("Gagal memuat data dari database.", "error");
+        });
+        setInterval(() => {
+          fetchDataFromDatabase(true).catch((error) => {
+            console.error("Pembaruan data otomatis gagal:", error);
+          });
+        }, 5000);
+      };
+    </script>
+  </body>
+</html>

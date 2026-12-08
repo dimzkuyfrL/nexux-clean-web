@@ -1,0 +1,2338 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXUS Shoe Care - Perawatan & Cuci Sepatu Premium</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              nexus: {
+                50: "#F0F6FC",
+                100: "#E1EDF8",
+                200: "#C5DDF3",
+                300: "#A3C6E8", // Soft Pastel Blue
+                400: "#7BA6D9",
+                500: "#5487C7",
+                600: "#3D6BB0",
+                700: "#2F528D",
+                800: "#274474",
+                900: "#1E3253",
+              },
+              neutralbg: "#F8FAFC",
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass-card {
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(163, 198, 232, 0.4);
+      }
+      .hero-gradient {
+        background: linear-gradient(
+          135deg,
+          #f0f6fc 0%,
+          #e1edf8 50%,
+          #c5ddf3 100%
+        );
+      }
+      .form-highlight {
+        box-shadow: 0 20px 40px -15px rgba(84, 135, 199, 0.25);
+      }
+      .bg-slide-img {
+        transition: opacity 1s ease-in-out;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f8fafc;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #a3c6e8;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #7ba6d9;
+      }
+    </style>
+  </head>
+  <body
+    class="font-sans text-slate-800 bg-white antialiased selection:bg-nexus-200 selection:text-nexus-900"
+  >
+    <!-- ================= NAVBAR ================= -->
+    <header
+      class="sticky top-0 z-40 w-full glass-card transition-all duration-300 border-b border-nexus-100/80"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center space-x-3 group">
+          <img
+            src="{{ url_for('static', filename='nexus-clean-logo.jpg') }}"
+            alt="Nexus Clean"
+            class="h-14 w-24 object-contain transition-transform duration-200 group-hover:scale-105"
+          />
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="hidden md:flex items-center space-x-9 text-sm font-medium">
+          <a
+            href="#beranda"
+            class="text-slate-700 hover:text-nexus-600 transition-colors"
+            >Beranda</a
+          >
+          <a
+            href="#promo"
+            class="text-slate-700 hover:text-nexus-600 transition-colors flex items-center gap-1.5"
+          >
+            <span>Promo</span>
+            <span
+              class="px-1.5 py-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full leading-none"
+              >Hot</span
+            >
+          </a>
+          <a
+            href="#layanan"
+            class="text-slate-700 hover:text-nexus-600 transition-colors"
+            >Layanan</a
+          >
+          <a
+            href="#cara-kerja"
+            class="text-slate-700 hover:text-nexus-600 transition-colors"
+            >Cara Kerja</a
+          >
+          <a
+            href="#ulasan"
+            class="text-slate-700 hover:text-nexus-600 transition-colors"
+            >Ulasan</a
+          >
+        </nav>
+
+        <!-- Right CTA Button -->
+        <div class="hidden md:flex items-center">
+          <a
+            href="#formulir-order"
+            class="inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-semibold text-sm shadow-lg shadow-nexus-300/50 hover:shadow-nexus-400/60 hover:-translate-y-0.5 transition-all duration-200 gap-2"
+          >
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            <span>Pesan Sekarang</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center md:hidden">
+          <button
+            onclick="toggleMobileMenu()"
+            class="p-2.5 text-slate-700 hover:bg-nexus-100/50 rounded-xl transition-colors"
+            aria-label="Menu Mobile"
+          >
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-white/95 border-b border-nexus-100 px-4 pt-3 pb-6 space-y-3 shadow-lg"
+      >
+        <a
+          href="#beranda"
+          onclick="toggleMobileMenu()"
+          class="block px-3 py-2 rounded-lg text-slate-700 font-medium hover:bg-nexus-50"
+          >Beranda</a
+        >
+        <a
+          href="#promo"
+          onclick="toggleMobileMenu()"
+          class="block px-3 py-2 rounded-lg text-slate-700 font-medium hover:bg-nexus-50 flex items-center justify-between"
+        >
+          <span>Promo</span>
+          <span
+            class="px-2 py-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full"
+            >Diskon 20%</span
+          >
+        </a>
+        <a
+          href="#layanan"
+          onclick="toggleMobileMenu()"
+          class="block px-3 py-2 rounded-lg text-slate-700 font-medium hover:bg-nexus-50"
+          >Layanan</a
+        >
+        <a
+          href="#cara-kerja"
+          onclick="toggleMobileMenu()"
+          class="block px-3 py-2 rounded-lg text-slate-700 font-medium hover:bg-nexus-50"
+          >Cara Kerja</a
+        >
+        <a
+          href="#ulasan"
+          onclick="toggleMobileMenu()"
+          class="block px-3 py-2 rounded-lg text-slate-700 font-medium hover:bg-nexus-50"
+          >Ulasan</a
+        >
+        <div class="pt-2">
+          <a
+            href="#formulir-order"
+            onclick="toggleMobileMenu()"
+            class="w-full py-3 rounded-xl bg-nexus-600 text-white font-semibold text-center shadow-md block"
+          >
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section
+      id="beranda"
+      class="relative overflow-hidden hero-gradient pt-16 pb-24 lg:pt-24 lg:pb-32"
+    >
+      <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <img
+          id="heroSlide1"
+          src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1600&auto=format&fit=crop"
+          alt="Cuci Sepatu 1"
+          class="bg-slide-img absolute inset-0 w-full h-full object-cover object-center opacity-55 filter contrast-110"
+        />
+        <img
+          id="heroSlide2"
+          src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1600&auto=format&fit=crop"
+          alt="Cuci Sepatu 2"
+          class="bg-slide-img absolute inset-0 w-full h-full object-cover object-center opacity-0 filter contrast-110"
+        />
+        <img
+          id="heroSlide3"
+          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1600&auto=format&fit=crop"
+          alt="Cuci Sepatu 3"
+          class="bg-slide-img absolute inset-0 w-full h-full object-cover object-center opacity-0 filter contrast-110"
+        />
+      </div>
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-nexus-50/90 via-nexus-100/80 to-nexus-200/50 pointer-events-none z-0"
+      ></div>
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center lg:text-left"
+      >
+        <div class="max-w-3xl space-y-6">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-nexus-200 text-nexus-800 text-xs font-bold tracking-wide shadow-sm"
+          >
+            <span
+              class="flex h-2.5 w-2.5 rounded-full bg-nexus-500 animate-pulse"
+            ></span>
+            SPESIALIS PERAWATAN & CUCI SEPATU PREMIUM
+          </div>
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight drop-shadow-sm"
+          >
+            Kembalikan Performa &
+            <span
+              class="bg-gradient-to-r from-nexus-800 via-nexus-600 to-nexus-500 bg-clip-text text-transparent"
+              >Kebersihan Sepatu</span
+            >
+            Kesayangan
+          </h1>
+          <p
+            class="text-slate-700 text-base sm:text-lg max-w-2xl leading-relaxed font-medium"
+          >
+            Layanan cuci dan restorasi sepatu profesional dengan 6 jenis
+            treatment spesialis. Pilih satu atau beberapa treatment sekaligus
+            melalui formulir order online di bawah, data otomatis terkirim ke
+            WhatsApp Admin.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2"
+          >
+            <a
+              href="#formulir-order"
+              class="w-full sm:w-auto px-8 py-4 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-bold text-base shadow-lg shadow-nexus-400/40 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <span>Isi Form Order Sekarang</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+            <a
+              href="#layanan"
+              class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/90 hover:bg-white text-slate-800 border border-nexus-300 font-semibold text-base shadow-sm transition-all text-center"
+            >
+              Lihat 6 Layanan
+            </a>
+          </div>
+          <div
+            class="grid grid-cols-3 gap-4 pt-8 border-t border-nexus-200/80 max-w-lg mx-auto lg:mx-0"
+          >
+            <div>
+              <h4 class="text-2xl font-extrabold text-slate-900">6 Special</h4>
+              <p class="text-xs text-slate-600 font-medium">Treatment Sepatu</p>
+            </div>
+            <div>
+              <h4 class="text-2xl font-extrabold text-slate-900">Auto-WA</h4>
+              <p class="text-xs text-slate-600 font-medium">
+                Kirim Pesan Instan
+              </p>
+            </div>
+            <div>
+              <h4 class="text-2xl font-extrabold text-slate-900">
+                Free Pickup
+              </h4>
+              <p class="text-xs text-slate-600 font-medium">Radius max 5km</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROMO SECTION & CATALOGUE ================= -->
+    <section
+      id="promo"
+      class="py-16 bg-gradient-to-b from-nexus-50 to-white relative overflow-hidden border-b border-nexus-100"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div
+          class="bg-gradient-to-r from-nexus-700 via-nexus-600 to-nexus-800 text-white p-6 sm:p-10 rounded-3xl border border-nexus-500 shadow-xl mb-12 relative overflow-hidden"
+        >
+          <div
+            class="absolute -right-10 -bottom-10 w-64 h-64 bg-nexus-400/20 rounded-full blur-2xl pointer-events-none"
+          ></div>
+          <div
+            class="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10"
+          >
+            <div class="space-y-3 text-center lg:text-left">
+              <span
+                class="inline-flex items-center gap-1.5 px-3.5 py-1 bg-amber-400 text-slate-900 font-extrabold text-xs rounded-full uppercase tracking-wider shadow"
+              >
+                <i class="fa-solid fa-fire text-rose-600"></i> Penawaran
+                Terbatas Bulan Ini
+              </span>
+              <h3 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                Nikmati Diskon Spesialis & Gratis Ongkir Pick Up
+              </h3>
+              <p
+                class="text-slate-200 text-xs sm:text-sm max-w-xl leading-relaxed"
+              >
+                Pilih voucher promo favorit Anda di bawah ini dan dapatkan
+                pengalaman cuci sepatu premium dengan harga paling hemat!
+              </p>
+            </div>
+            <a
+              href="#formulir-order"
+              class="px-7 py-4 bg-white text-nexus-800 hover:bg-nexus-50 font-bold text-sm rounded-xl shadow-lg hover:shadow-xl transition-all whitespace-nowrap flex items-center gap-2"
+            >
+              <span>Pesan Sekarang & Gunakan Promo</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2
+            class="text-xs font-bold uppercase tracking-widest text-nexus-600 mb-2"
+          >
+            Penawaran Spesial
+          </h2>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Katalog Promo Aktif NEXUS
+          </h3>
+          <p class="text-slate-600 text-xs sm:text-sm mt-2">
+            Pilih promo yang cocok lalu klik
+            <strong>"Klaim Promo"</strong> untuk otomatis menggunakannya di
+            formulir order.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Promo 1 -->
+          <div
+            class="bg-white p-6 rounded-3xl border-2 border-nexus-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between relative group"
+          >
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span
+                  class="w-10 h-10 rounded-xl bg-nexus-100 text-nexus-700 flex items-center justify-center font-bold text-lg"
+                >
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </span>
+                <span
+                  class="px-2.5 py-1 bg-rose-100 text-rose-700 text-[10px] font-extrabold rounded-full uppercase"
+                  >Diskon 20%</span
+                >
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-slate-900">
+                  Student & Campus Deal
+                </h4>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Khusus pelajar & mahasiswa! Tunjukkan KTM / Kartu Pelajar
+                  untuk mendapatkan diskon 10% all treatment.
+                </p>
+              </div>
+              <div
+                class="p-3 bg-nexus-50 rounded-xl border border-nexus-100 flex items-center justify-between"
+              >
+                <span class="text-[11px] text-slate-500 font-medium"
+                  >Kode Promo:</span
+                >
+                <span
+                  class="text-xs font-extrabold text-nexus-700 font-mono tracking-wider"
+                  >STUDENT10</span
+                >
+              </div>
+            </div>
+            <div class="pt-6">
+              <button
+                onclick="
+                  claimPromo('Student Deal (Diskon 10% - Kode: STUDENT10)')
+                "
+                class="w-full py-2.5 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
+              >
+                <i class="fa-solid fa-ticket text-xs"></i>
+                <span>Klaim Promo Ini</span>
+              </button>
+            </div>
+          </div>
+          <!-- Promo 2 -->
+          <div
+            class="bg-white p-6 rounded-3xl border-2 border-nexus-300 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative group"
+          >
+            <div
+              class="absolute -top-3 right-6 bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full shadow"
+            >
+              Paling Hemat
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span
+                  class="w-10 h-10 rounded-xl bg-nexus-100 text-nexus-700 flex items-center justify-center font-bold text-lg"
+                >
+                  <i class="fa-solid fa-boxes-packing"></i>
+                </span>
+                <span
+                  class="px-2.5 py-1 bg-emerald-100 text-emerald-700 text-[10px] font-extrabold rounded-full uppercase"
+                  >Free Pick-Up</span
+                >
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-slate-900">
+                  Paket Bundling 3 Pasang
+                </h4>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Cuci minimal 3 pasang sepatu sekaligus, otomatis dapat Gratis
+                  Penjemputan + Potongan Spesial.
+                </p>
+              </div>
+              <div
+                class="p-3 bg-nexus-50 rounded-xl border border-nexus-100 flex items-center justify-between"
+              >
+                <span class="text-[11px] text-slate-500 font-medium"
+                  >Kode Promo:</span
+                >
+                <span
+                  class="text-xs font-extrabold text-nexus-700 font-mono tracking-wider"
+                  >BUNDLE3</span
+                >
+              </div>
+            </div>
+            <div class="pt-6">
+              <button
+                onclick="
+                  claimPromo(
+                    'Paket Bundling 3 Pasang (Free Pick-Up - Kode: BUNDLE3)',
+                  )
+                "
+                class="w-full py-2.5 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
+              >
+                <i class="fa-solid fa-ticket text-xs"></i>
+                <span>Klaim Promo Ini</span>
+              </button>
+            </div>
+          </div>
+          <!-- Promo 3 -->
+          <div
+            class="bg-white p-6 rounded-3xl border-2 border-nexus-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between relative group"
+          >
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span
+                  class="w-10 h-10 rounded-xl bg-nexus-100 text-nexus-700 flex items-center justify-center font-bold text-lg"
+                >
+                  <i class="fa-solid fa-gift"></i>
+                </span>
+                <span
+                  class="px-2.5 py-1 bg-amber-100 text-amber-800 text-[10px] font-extrabold rounded-full uppercase"
+                  >Potongan Rp 10rb</span
+                >
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-slate-900">
+                  Voucher New Customer
+                </h4>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Khusus transaksi pertama Anda di NEXUS Shoe Care! Potongan
+                  langsung Rp 10.000 tanpa minimal order.
+                </p>
+              </div>
+              <div
+                class="p-3 bg-nexus-50 rounded-xl border border-nexus-100 flex items-center justify-between"
+              >
+                <span class="text-[11px] text-slate-500 font-medium"
+                  >Kode Promo:</span
+                >
+                <span
+                  class="text-xs font-extrabold text-nexus-700 font-mono tracking-wider"
+                  >NEXUSNEW</span
+                >
+              </div>
+            </div>
+            <div class="pt-6">
+              <button
+                onclick="
+                  claimPromo(
+                    'Voucher New Customer (Potongan Rp 10.000 - Kode: NEXUSNEW)',
+                  )
+                "
+                class="w-full py-2.5 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
+              >
+                <i class="fa-solid fa-ticket text-xs"></i>
+                <span>Klaim Promo Ini</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATALOG (6 TREATMENTS) ================= -->
+    <section id="layanan" class="py-20 bg-neutralbg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <h2
+            class="text-xs font-bold uppercase tracking-widest text-nexus-600 mb-2"
+          >
+            Katalog Perawatan
+          </h2>
+          <h3 class="text-3xl font-extrabold text-slate-900">
+            6 Treatment Spesialis NEXUS
+          </h3>
+          <p class="text-slate-600 text-sm mt-3">
+            Klik tombol <strong>"Pilih Treatment"</strong> pada layanan apa saja
+            untuk mengaktifkannya di formulir order (Bisa memilih lebih dari 1
+            treatment sekaligus!).
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Treatment 1: Fast Cleaning -->
+          <div
+            class="bg-white rounded-3xl border border-nexus-100 shadow-sm hover:shadow-xl hover:shadow-nexus-200/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+          >
+            <div>
+              <div class="relative h-48 bg-slate-100 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=600&auto=format&fit=crop"
+                  alt="Fast Cleaning"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span
+                  class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-nexus-700 shadow-sm"
+                >
+                  <i class="fa-regular fa-clock mr-1"></i> Estimasi: 1 Hari
+                </span>
+              </div>
+              <div class="p-6">
+                <h4
+                  class="text-xl font-bold text-slate-900 group-hover:text-nexus-600 transition-colors mb-2"
+                >
+                  1. Fast Cleaning
+                </h4>
+                <p class="text-slate-500 text-xs leading-relaxed mb-4">
+                  Pembersihan bagian luar (upper & midsole) untuk perawatan
+                  harian yang cepat dan efisien.
+                </p>
+                <ul class="space-y-2 text-xs text-slate-600 mb-4">
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> Upper &
+                    Midsole Wash
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> Quick
+                    Deodorizing Spray
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="p-6 pt-0 flex items-center justify-between border-t border-slate-100 mt-2"
+            >
+              <div>
+                <span class="text-[10px] font-semibold text-slate-400 block"
+                  >Harga</span
+                >
+                <span class="text-lg font-extrabold text-slate-900"
+                  >Rp 35.000</span
+                >
+              </div>
+              <button
+                onclick="toggleTreatmentSelection('fast_clean')"
+                class="px-4 py-2.5 rounded-xl bg-nexus-100 hover:bg-nexus-600 text-nexus-700 hover:text-white font-bold text-xs transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus-circle text-xs"></i> Pilih Treatment
+              </button>
+            </div>
+          </div>
+
+          <!-- Treatment 2: Deep Cleaning -->
+          <div
+            class="bg-white rounded-3xl border border-nexus-100 shadow-sm hover:shadow-xl hover:shadow-nexus-200/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+          >
+            <div>
+              <div class="relative h-48 bg-slate-100 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1597045566677-8cf032ed6634?q=80&w=600&auto=format&fit=crop"
+                  alt="Deep Cleaning"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span
+                  class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-nexus-700 shadow-sm"
+                >
+                  <i class="fa-regular fa-clock mr-1"></i> Estimasi: 2-3 Hari
+                </span>
+                <span
+                  class="absolute top-4 right-4 bg-amber-500 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full"
+                >
+                  Favorit
+                </span>
+              </div>
+              <div class="p-6">
+                <h4
+                  class="text-xl font-bold text-slate-900 group-hover:text-nexus-600 transition-colors mb-2"
+                >
+                  2. Deep Cleaning
+                </h4>
+                <p class="text-slate-500 text-xs leading-relaxed mb-4">
+                  Pembersihan menyeluruh dari upper, insole, midsole, outsole
+                  hingga tali sepatu.
+                </p>
+                <ul class="space-y-2 text-xs text-slate-600 mb-4">
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> Full
+                    Inner & Outer Detailing
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i>
+                    Anti-Bacterial Treatment
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="p-6 pt-0 flex items-center justify-between border-t border-slate-100 mt-2"
+            >
+              <div>
+                <span class="text-[10px] font-semibold text-slate-400 block"
+                  >Harga</span
+                >
+                <span class="text-lg font-extrabold text-slate-900"
+                  >Rp 55.000</span
+                >
+              </div>
+              <button
+                onclick="toggleTreatmentSelection('deep_clean')"
+                class="px-4 py-2.5 rounded-xl bg-nexus-100 hover:bg-nexus-600 text-nexus-700 hover:text-white font-bold text-xs transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus-circle text-xs"></i> Pilih Treatment
+              </button>
+            </div>
+          </div>
+
+          <!-- Treatment 3: Hard Cleaning -->
+          <div
+            class="bg-white rounded-3xl border border-nexus-100 shadow-sm hover:shadow-xl hover:shadow-nexus-200/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+          >
+            <div>
+              <div class="relative h-48 bg-slate-100 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?q=80&w=600&auto=format&fit=crop"
+                  alt="Hard Cleaning"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span
+                  class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-nexus-700 shadow-sm"
+                >
+                  <i class="fa-regular fa-clock mr-1"></i> Estimasi: 2-3 Hari
+                </span>
+              </div>
+              <div class="p-6">
+                <h4
+                  class="text-xl font-bold text-slate-900 group-hover:text-nexus-600 transition-colors mb-2"
+                >
+                  3. Hard Cleaning
+                </h4>
+                <p class="text-slate-500 text-xs leading-relaxed mb-4">
+                  Khusus noda membandel, oli, lumpur keras, atau sepatu
+                  outdoor/gunung.
+                </p>
+                <ul class="space-y-2 text-xs text-slate-600 mb-4">
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> Heavy
+                    Stain Remover Solvent
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> Deep
+                    Outsole Scrubber
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="p-6 pt-0 flex items-center justify-between border-t border-slate-100 mt-2"
+            >
+              <div>
+                <span class="text-[10px] font-semibold text-slate-400 block"
+                  >Harga</span
+                >
+                <span class="text-lg font-extrabold text-slate-900"
+                  >Rp 75.000</span
+                >
+              </div>
+              <button
+                onclick="toggleTreatmentSelection('hard_clean')"
+                class="px-4 py-2.5 rounded-xl bg-nexus-100 hover:bg-nexus-600 text-nexus-700 hover:text-white font-bold text-xs transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus-circle text-xs"></i> Pilih Treatment
+              </button>
+            </div>
+          </div>
+
+          <!-- Treatment 4: Express Cleaning -->
+          <div
+            class="bg-white rounded-3xl border border-nexus-100 shadow-sm hover:shadow-xl hover:shadow-nexus-200/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+          >
+            <div>
+              <div class="relative h-48 bg-slate-100 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=600&auto=format&fit=crop"
+                  alt="Express Cleaning"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span
+                  class="absolute top-4 left-4 bg-nexus-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-sm"
+                >
+                  <i class="fa-solid fa-bolt mr-1"></i> Estimasi: 3-6 Jam
+                </span>
+                <span
+                  class="absolute top-4 right-4 bg-rose-500 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full"
+                >
+                  Kilat
+                </span>
+              </div>
+              <div class="p-6">
+                <h4
+                  class="text-xl font-bold text-slate-900 group-hover:text-nexus-600 transition-colors mb-2"
+                >
+                  4. Express Cleaning
+                </h4>
+                <p class="text-slate-500 text-xs leading-relaxed mb-4">
+                  Layanan prioritas selesai dalam waktu beberapa jam untuk
+                  kebutuhan mendadak.
+                </p>
+                <ul class="space-y-2 text-xs text-slate-600 mb-4">
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> Priority
+                    Processing
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> Fast
+                    Drying Chamber
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="p-6 pt-0 flex items-center justify-between border-t border-slate-100 mt-2"
+            >
+              <div>
+                <span class="text-[10px] font-semibold text-slate-400 block"
+                  >Harga</span
+                >
+                <span class="text-lg font-extrabold text-slate-900"
+                  >Rp 85.000</span
+                >
+              </div>
+              <button
+                onclick="toggleTreatmentSelection('express_clean')"
+                class="px-4 py-2.5 rounded-xl bg-nexus-100 hover:bg-nexus-600 text-nexus-700 hover:text-white font-bold text-xs transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus-circle text-xs"></i> Pilih Treatment
+              </button>
+            </div>
+          </div>
+
+          <!-- Treatment 5: Treatment Suede -->
+          <div
+            class="bg-white rounded-3xl border border-nexus-100 shadow-sm hover:shadow-xl hover:shadow-nexus-200/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+          >
+            <div>
+              <div class="relative h-48 bg-slate-100 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=600&auto=format&fit=crop"
+                  alt="Treatment Suede"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span
+                  class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-nexus-700 shadow-sm"
+                >
+                  <i class="fa-regular fa-clock mr-1"></i> Estimasi: 3 Hari
+                </span>
+              </div>
+              <div class="p-6">
+                <h4
+                  class="text-xl font-bold text-slate-900 group-hover:text-nexus-600 transition-colors mb-2"
+                >
+                  5. Treatment Suede
+                </h4>
+                <p class="text-slate-500 text-xs leading-relaxed mb-4">
+                  Perawatan khusus material sensitif Suede & Nubuck dengan sikat
+                  halus & pembersih khusus.
+                </p>
+                <ul class="space-y-2 text-xs text-slate-600 mb-4">
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> Special
+                    Suede Sponge & Eraser
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> Texture &
+                    Color Restoration
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="p-6 pt-0 flex items-center justify-between border-t border-slate-100 mt-2"
+            >
+              <div>
+                <span class="text-[10px] font-semibold text-slate-400 block"
+                  >Harga</span
+                >
+                <span class="text-lg font-extrabold text-slate-900"
+                  >Rp 90.000</span
+                >
+              </div>
+              <button
+                onclick="toggleTreatmentSelection('suede_clean')"
+                class="px-4 py-2.5 rounded-xl bg-nexus-100 hover:bg-nexus-600 text-nexus-700 hover:text-white font-bold text-xs transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus-circle text-xs"></i> Pilih Treatment
+              </button>
+            </div>
+          </div>
+
+          <!-- Treatment 6: Unyellowing -->
+          <div
+            class="bg-white rounded-3xl border border-nexus-100 shadow-sm hover:shadow-xl hover:shadow-nexus-200/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+          >
+            <div>
+              <div class="relative h-48 bg-slate-100 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1460353581641-37babbab0fa6?q=80&w=600&auto=format&fit=crop"
+                  alt="Unyellowing"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span
+                  class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-nexus-700 shadow-sm"
+                >
+                  <i class="fa-regular fa-clock mr-1"></i> Estimasi: 3 Hari
+                </span>
+              </div>
+              <div class="p-6">
+                <h4
+                  class="text-xl font-bold text-slate-900 group-hover:text-nexus-600 transition-colors mb-2"
+                >
+                  6. Unyellowing
+                </h4>
+                <p class="text-slate-500 text-xs leading-relaxed mb-4">
+                  Menghilangkan noda kuning oksidasi pada bagian midsole
+                  karet/sol sepatu.
+                </p>
+                <ul class="space-y-2 text-xs text-slate-600 mb-4">
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i>
+                    Anti-Oxidant Cream Application
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-emerald-500"></i> UV Ray
+                    Restoration Chamber
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="p-6 pt-0 flex items-center justify-between border-t border-slate-100 mt-2"
+            >
+              <div>
+                <span class="text-[10px] font-semibold text-slate-400 block"
+                  >Harga</span
+                >
+                <span class="text-lg font-extrabold text-slate-900"
+                  >Rp 75.000</span
+                >
+              </div>
+              <button
+                onclick="toggleTreatmentSelection('unyellowing')"
+                class="px-4 py-2.5 rounded-xl bg-nexus-100 hover:bg-nexus-600 text-nexus-700 hover:text-white font-bold text-xs transition-all shadow-sm flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus-circle text-xs"></i> Pilih Treatment
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA KERJA ================= -->
+    <section id="cara-kerja" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2
+            class="text-xs font-bold uppercase tracking-widest text-nexus-600 mb-2"
+          >
+            Proses Sederhana
+          </h2>
+          <h3 class="text-3xl font-extrabold text-slate-900">
+            3 Langkah Praktis Cuci Sepatu
+          </h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="text-center bg-neutralbg p-8 rounded-3xl border border-nexus-100 shadow-sm relative"
+          >
+            <div
+              class="w-16 h-16 rounded-2xl bg-nexus-500 text-white mx-auto flex items-center justify-center text-2xl font-bold mb-5 shadow-md shadow-nexus-300"
+            >
+              1
+            </div>
+            <h4 class="font-bold text-slate-900 mb-2 text-base">
+              Isi Form Order
+            </h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Pilih satu atau beberapa jenis treatment dan isi formulir
+              pemesanan di bawah secara lengkap.
+            </p>
+          </div>
+          <div
+            class="text-center bg-neutralbg p-8 rounded-3xl border border-nexus-100 shadow-sm relative"
+          >
+            <div
+              class="w-16 h-16 rounded-2xl bg-nexus-500 text-white mx-auto flex items-center justify-center text-2xl font-bold mb-5 shadow-md shadow-nexus-300"
+            >
+              2
+            </div>
+            <h4 class="font-bold text-slate-900 mb-2 text-base">
+              Penjemputan / Drop-off
+            </h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Kurir NEXUS menjemput sepatu Anda (min 3 pasang, max 5km) atau
+              Anda antar langsung ke store.
+            </p>
+          </div>
+          <div
+            class="text-center bg-neutralbg p-8 rounded-3xl border border-nexus-100 shadow-sm relative"
+          >
+            <div
+              class="w-16 h-16 rounded-2xl bg-nexus-500 text-white mx-auto flex items-center justify-center text-2xl font-bold mb-5 shadow-md shadow-nexus-300"
+            >
+              3
+            </div>
+            <h4 class="font-bold text-slate-900 mb-2 text-base">
+              Sepatu Bersih & Siap Pakai
+            </h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Sepatu dibersihkan secara detail lalu diantar kembali dengan rapi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BEFORE & AFTER RESTORATION SLIDER ================= -->
+    <section
+      id="before-after"
+      class="py-20 bg-gradient-to-b from-white via-nexus-50/60 to-white border-t border-nexus-100"
+    >
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-nexus-200 text-nexus-800 text-xs font-bold shadow-sm mb-3"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles text-nexus-600"></i> HASIL
+            CUCI & RESTORASI REAL
+          </div>
+          <h2 class="text-3xl font-extrabold text-slate-900">
+            Perbandingan Sebelum & Sesudah
+          </h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-2">
+            Geser garis slider di tengah gambar untuk melihat transformasi hasil
+            pengerjaan tim profesional NEXUS.
+          </p>
+        </div>
+        <div
+          class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-nexus-200 shadow-xl relative backdrop-blur-md max-w-3xl mx-auto"
+        >
+          <div
+            class="flex items-center justify-between pb-4 border-b border-slate-100 mb-6"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-nexus-100 text-nexus-600 flex items-center justify-center font-bold"
+              >
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm sm:text-base">
+                  Interactive Restoration Viewer
+                </h4>
+                <p class="text-xs text-slate-400">
+                  Deep Cleaning + Unyellowing Treatment
+                </p>
+              </div>
+            </div>
+            <span
+              class="px-3 py-1 bg-emerald-50 text-emerald-600 font-semibold text-xs rounded-full border border-emerald-200"
+              >100% Guaranteed</span
+            >
+          </div>
+          <div
+            class="relative rounded-2xl overflow-hidden shadow-inner select-none h-72 sm:h-96 border border-slate-200"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1200&auto=format&fit=crop"
+              alt="Sepatu Bersih After"
+              class="absolute top-0 left-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute top-4 right-4 bg-nexus-600 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-lg shadow"
+            >
+              SESUDAH
+            </div>
+            <div
+              id="beforeOverlay"
+              class="absolute top-0 left-0 h-full overflow-hidden border-r-2 border-white shadow-2xl"
+              style="width: 50%"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop"
+                alt="Sepatu Sebelum Treatment"
+                class="absolute top-0 left-0 h-full max-w-none object-cover"
+                style="width: 100%"
+              />
+              <div
+                class="absolute top-4 left-4 bg-slate-900/80 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-lg"
+              >
+                SEBELUM
+              </div>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              id="beforeAfterSlider"
+              oninput="updateBeforeAfter(this.value)"
+              class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20"
+            />
+            <div
+              id="sliderHandle"
+              class="absolute top-0 bottom-0 left-1/2 -ml-4 w-8 flex flex-col items-center justify-center pointer-events-none z-10"
+            >
+              <div
+                class="w-8 h-8 bg-white text-nexus-600 rounded-full shadow-xl border-2 border-nexus-300 flex items-center justify-center text-xs"
+              >
+                <i class="fa-solid fa-arrows-left-right"></i>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6">
+            <div
+              class="p-3 bg-nexus-50/80 rounded-xl border border-nexus-100 flex items-center gap-2.5"
+            >
+              <i class="fa-solid fa-shield-check text-nexus-600 text-base"></i>
+              <span class="text-xs font-semibold text-slate-700"
+                >Garansi Kebersihan</span
+              >
+            </div>
+            <div
+              class="p-3 bg-nexus-50/80 rounded-xl border border-nexus-100 flex items-center gap-2.5"
+            >
+              <i class="fa-solid fa-truck-fast text-nexus-600 text-base"></i>
+              <span class="text-xs font-semibold text-slate-700"
+                >Penjemputan Kurir</span
+              >
+            </div>
+            <div
+              class="p-3 bg-nexus-50/80 rounded-xl border border-nexus-100 flex items-center gap-2.5 col-span-2 sm:col-span-1"
+            >
+              <i class="fa-solid fa-pump-soap text-nexus-600 text-base"></i>
+              <span class="text-xs font-semibold text-slate-700"
+                >Bahan Aman</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONI (ULASAN PELANGGAN) ================= -->
+    <section id="ulasan" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <h2
+            class="text-xs font-bold uppercase tracking-widest text-nexus-600 mb-2"
+          >
+            Ulasan Pelanggan
+          </h2>
+          <h3 class="text-3xl font-extrabold text-slate-900">
+            Apa Kata Mereka Tentang NEXUS?
+          </h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="p-6 rounded-3xl bg-neutralbg border border-slate-100 shadow-sm"
+          >
+            <div class="flex text-amber-400 text-xs mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <p
+              class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 italic"
+            >
+              "Treatment Suede-nya recommended banget! Sepatu New Balance gue
+              jadi kaya baru lagi."
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-9 h-9 rounded-full bg-nexus-200 text-nexus-800 font-bold flex items-center justify-center text-xs"
+              >
+                RD
+              </div>
+              <div>
+                <h5 class="font-bold text-slate-800 text-xs">Damian</h5>
+                <p class="text-[10px] text-slate-400">Tegal</p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="p-6 rounded-3xl bg-neutralbg border border-slate-100 shadow-sm"
+          >
+            <div class="flex text-amber-400 text-xs mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <p
+              class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 italic"
+            >
+              "Bisa pilih lebih dari 1 treatment sekaligus langsung di form.
+              Sangat praktis dan transparan!"
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-9 h-9 rounded-full bg-pink-200 text-pink-800 font-bold flex items-center justify-center text-xs"
+              >
+                SA
+              </div>
+              <div>
+                <h5 class="font-bold text-slate-800 text-xs">Acyla Glarenth</h5>
+                <p class="text-[10px] text-slate-400">Brebes</p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="p-6 rounded-3xl bg-neutralbg border border-slate-100 shadow-sm"
+          >
+            <div class="flex text-amber-400 text-xs mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <p
+              class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 italic"
+            >
+              "Express cleaning 3 jam beneran kilat. Sepatu bersih wangi jadi
+              bisa dipake acara malamnya."
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-9 h-9 rounded-full bg-emerald-200 text-emerald-800 font-bold flex items-center justify-center text-xs"
+              >
+                BP
+              </div>
+              <div>
+                <h5 class="font-bold text-slate-800 text-xs">Bagas Pratama</h5>
+                <p class="text-[10px] text-slate-400">Kota Tegal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FORMULIR ORDER ONLINE ================= -->
+    <section
+      id="formulir-order"
+      class="py-20 bg-gradient-to-b from-white via-nexus-50/70 to-white border-y border-nexus-200/80 relative"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-nexus-100 border border-nexus-300 text-nexus-800 text-xs font-bold tracking-wide shadow-sm mb-3"
+          >
+            <i class="fa-solid fa-paper-plane text-nexus-600"></i> FORMULIR
+            ORDER ONLINE
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+            Pemesanan Sepatu Langsung
+          </h2>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            Anda dapat memilih
+            <strong>lebih dari 1 treatment sekaligus</strong> di bawah ini.
+            Ketika diklik, pesanan otomatis dikalkulasi dan terkirim langsung ke
+            WhatsApp Admin.
+          </p>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-8 items-start max-w-5xl mx-auto">
+          <div
+            class="lg:col-span-8 bg-white p-6 sm:p-8 rounded-3xl border-2 border-nexus-200 shadow-xl form-highlight relative"
+          >
+            <div
+              id="selectedNotification"
+              class="hidden mb-6 p-4 rounded-2xl bg-nexus-50 border border-nexus-200 flex items-center justify-between text-xs text-nexus-800"
+            >
+              <div class="flex items-center gap-2.5">
+                <i
+                  class="fa-solid fa-circle-check text-nexus-600 text-base"
+                ></i>
+                <span
+                  >Catatan / Promo:
+                  <strong id="notificationText" class="font-bold"
+                    >Promo Ditambahkan</strong
+                  ></span
+                >
+              </div>
+              <span class="text-[10px] text-slate-400">Siap di-order</span>
+            </div>
+
+            <form
+              id="orderForm"
+              onsubmit="handleFormSubmission(event)"
+              class="space-y-6"
+            >
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label
+                    for="custName"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                  >
+                    <i class="fa-solid fa-user text-nexus-500 mr-1.5"></i> Nama
+                    Lengkap *
+                  </label>
+                  <input
+                    type="text"
+                    id="custName"
+                    required
+                    placeholder="Contoh: Budi Santoso"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-nexus-500 focus:ring-2 focus:ring-nexus-200 transition-all"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="custPhone"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                  >
+                    <i class="fa-solid fa-phone text-nexus-500 mr-1.5"></i>
+                    Nomor WhatsApp *
+                  </label>
+                  <input
+                    type="tel"
+                    id="custPhone"
+                    required
+                    placeholder="081234567890"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-nexus-500 focus:ring-2 focus:ring-nexus-200 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-700"
+                  >
+                    <i class="fa-solid fa-sparkles text-nexus-500 mr-1.5"></i>
+                    Pilih Treatment (Bisa Pilih Lebih Dari 1) *
+                  </label>
+                  <span
+                    class="text-[11px] font-semibold text-nexus-600 bg-nexus-50 px-2.5 py-0.5 rounded-md border border-nexus-200"
+                    >Bisa Centang Banyak</span
+                  >
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                  <!-- Option 1 -->
+                  <label
+                    class="p-3.5 rounded-xl border border-slate-200 flex items-start gap-3 cursor-pointer hover:border-nexus-400 transition-all has-[:checked]:border-nexus-500 has-[:checked]:bg-nexus-50/80"
+                  >
+                    <input
+                      type="checkbox"
+                      name="treatment"
+                      value="Fast Cleaning"
+                      data-price="35000"
+                      id="chk_fast_clean"
+                      onchange="calculateTotal()"
+                      class="mt-1 accent-nexus-600 w-4 h-4 rounded"
+                    />
+                    <div class="flex-1">
+                      <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-800"
+                          >1. Fast Cleaning</span
+                        >
+                        <span class="text-xs font-extrabold text-nexus-700"
+                          >35k</span
+                        >
+                      </div>
+                      <span class="text-[10px] text-slate-500 block mt-0.5"
+                        >Pembersihan luar (1 hari)</span
+                      >
+                    </div>
+                  </label>
+                  <!-- Option 2 -->
+                  <label
+                    class="p-3.5 rounded-xl border border-slate-200 flex items-start gap-3 cursor-pointer hover:border-nexus-400 transition-all has-[:checked]:border-nexus-500 has-[:checked]:bg-nexus-50/80"
+                  >
+                    <input
+                      type="checkbox"
+                      name="treatment"
+                      value="Deep Cleaning"
+                      data-price="55000"
+                      id="chk_deep_clean"
+                      onchange="calculateTotal()"
+                      class="mt-1 accent-nexus-600 w-4 h-4 rounded"
+                      checked
+                    />
+                    <div class="flex-1">
+                      <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-800"
+                          >2. Deep Cleaning</span
+                        >
+                        <span class="text-xs font-extrabold text-nexus-700"
+                          >55k</span
+                        >
+                      </div>
+                      <span class="text-[10px] text-slate-500 block mt-0.5"
+                        >Full inner & outer (2-3 hari)</span
+                      >
+                    </div>
+                  </label>
+                  <!-- Option 3 -->
+                  <label
+                    class="p-3.5 rounded-xl border border-slate-200 flex items-start gap-3 cursor-pointer hover:border-nexus-400 transition-all has-[:checked]:border-nexus-500 has-[:checked]:bg-nexus-50/80"
+                  >
+                    <input
+                      type="checkbox"
+                      name="treatment"
+                      value="Hard Cleaning"
+                      data-price="75000"
+                      id="chk_hard_clean"
+                      onchange="calculateTotal()"
+                      class="mt-1 accent-nexus-600 w-4 h-4 rounded"
+                    />
+                    <div class="flex-1">
+                      <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-800"
+                          >3. Hard Cleaning</span
+                        >
+                        <span class="text-xs font-extrabold text-nexus-700"
+                          >75k</span
+                        >
+                      </div>
+                      <span class="text-[10px] text-slate-500 block mt-0.5"
+                        >Noda lumpur & oli keras</span
+                      >
+                    </div>
+                  </label>
+                  <!-- Option 4 -->
+                  <label
+                    class="p-3.5 rounded-xl border border-slate-200 flex items-start gap-3 cursor-pointer hover:border-nexus-400 transition-all has-[:checked]:border-nexus-500 has-[:checked]:bg-nexus-50/80"
+                  >
+                    <input
+                      type="checkbox"
+                      name="treatment"
+                      value="Express Cleaning"
+                      data-price="85000"
+                      id="chk_express_clean"
+                      onchange="calculateTotal()"
+                      class="mt-1 accent-nexus-600 w-4 h-4 rounded"
+                    />
+                    <div class="flex-1">
+                      <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-800"
+                          >4. Express Cleaning</span
+                        >
+                        <span class="text-xs font-extrabold text-nexus-700"
+                          >85k</span
+                        >
+                      </div>
+                      <span class="text-[10px] text-slate-500 block mt-0.5"
+                        >Selesai kilat (3-6 jam)</span
+                      >
+                    </div>
+                  </label>
+                  <!-- Option 5 -->
+                  <label
+                    class="p-3.5 rounded-xl border border-slate-200 flex items-start gap-3 cursor-pointer hover:border-nexus-400 transition-all has-[:checked]:border-nexus-500 has-[:checked]:bg-nexus-50/80"
+                  >
+                    <input
+                      type="checkbox"
+                      name="treatment"
+                      value="Treatment Suede"
+                      data-price="90000"
+                      id="chk_suede_clean"
+                      onchange="calculateTotal()"
+                      class="mt-1 accent-nexus-600 w-4 h-4 rounded"
+                    />
+                    <div class="flex-1">
+                      <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-800"
+                          >5. Treatment Suede</span
+                        >
+                        <span class="text-xs font-extrabold text-nexus-700"
+                          >90k</span
+                        >
+                      </div>
+                      <span class="text-[10px] text-slate-500 block mt-0.5"
+                        >Suede & Nubuck khusus</span
+                      >
+                    </div>
+                  </label>
+                  <!-- Option 6 -->
+                  <label
+                    class="p-3.5 rounded-xl border border-slate-200 flex items-start gap-3 cursor-pointer hover:border-nexus-400 transition-all has-[:checked]:border-nexus-500 has-[:checked]:bg-nexus-50/80"
+                  >
+                    <input
+                      type="checkbox"
+                      name="treatment"
+                      value="Unyellowing"
+                      data-price="75000"
+                      id="chk_unyellowing"
+                      onchange="calculateTotal()"
+                      class="mt-1 accent-nexus-600 w-4 h-4 rounded"
+                    />
+                    <div class="flex-1">
+                      <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-800"
+                          >6. Unyellowing</span
+                        >
+                        <span class="text-xs font-extrabold text-nexus-700"
+                          >75k</span
+                        >
+                      </div>
+                      <span class="text-[10px] text-slate-500 block mt-0.5"
+                        >Hilangkan kuning sol (3 hari)</span
+                      >
+                    </div>
+                  </label>
+                </div>
+                <div
+                  class="mt-4 p-4 rounded-2xl bg-slate-900 text-white flex items-center justify-between shadow-inner"
+                >
+                  <div>
+                    <span
+                      class="text-[11px] text-slate-400 uppercase tracking-wider block"
+                      >Ringkasan Treatment Terpilih:</span
+                    >
+                    <span
+                      id="selectedTreatmentsSummary"
+                      class="text-xs font-semibold text-nexus-200 block truncate max-w-xs sm:max-w-md"
+                      >Deep Cleaning</span
+                    >
+                  </div>
+                  <div class="text-right pl-2">
+                    <span class="text-[10px] text-slate-400 block"
+                      >Perkiraan Biaya</span
+                    >
+                    <span
+                      id="totalPriceDisplay"
+                      class="text-lg font-extrabold text-emerald-400"
+                      >Rp 55.000</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-5">
+                <div>
+                  <label
+                    for="shoeQty"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                  >
+                    <i
+                      class="fa-solid fa-layer-group text-nexus-500 mr-1.5"
+                    ></i>
+                    Jumlah Sepatu *
+                  </label>
+                  <select
+                    id="shoeQty"
+                    onchange="calculateTotal()"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-nexus-500 focus:ring-2 focus:ring-nexus-200 transition-all bg-white font-medium"
+                  >
+                    <option value="1">1 Pasang</option>
+                    <option value="2">2 Pasang</option>
+                    <option value="3">3 Pasang</option>
+                    <option value="4">4 Pasang</option>
+                    <option value="5">5+ Pasang</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    for="shoeMaterial"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                  >
+                    <i class="fa-solid fa-gem text-nexus-500 mr-1.5"></i> Bahan
+                    Sepatu *
+                  </label>
+                  <select
+                    id="shoeMaterial"
+                    onchange="checkMaterialCompatibility()"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-nexus-500 focus:ring-2 focus:ring-nexus-200 transition-all bg-white font-medium"
+                  >
+                    <option value="Sneakers Canvas/Mesh">
+                      Sneakers (Canvas/Mesh)
+                    </option>
+                    <option value="Suede/Nubuk">Suede / Nubuk</option>
+                    <option value="Kulit/Leather">Kulit / Leather</option>
+                    <option value="Formal/Heels">Formal / Heels</option>
+                    <option value="Boots/Heavy Duty">Boots / Heavy Duty</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    for="shoeBrand"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                  >
+                    <i
+                      class="fa-solid fa-shoe-prints text-nexus-500 mr-1.5"
+                    ></i>
+                    Merek & Tipe *
+                  </label>
+                  <input
+                    type="text"
+                    id="shoeBrand"
+                    required
+                    placeholder="Contoh: Nike Air Force 1"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-nexus-500 focus:ring-2 focus:ring-nexus-200 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div
+                id="materialWarning"
+                class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3"
+              >
+                <i
+                  class="fa-solid fa-triangle-exclamation text-amber-500 text-base mt-0.5"
+                ></i>
+                <p
+                  id="warnMaterialText"
+                  class="text-xs text-amber-800 leading-relaxed font-medium"
+                ></p>
+              </div>
+
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                >
+                  <i class="fa-solid fa-truck-fast text-nexus-500 mr-1.5"></i>
+                  Metode Layanan *
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label
+                    class="p-3.5 rounded-xl border border-slate-200 flex items-center gap-2.5 cursor-pointer hover:border-nexus-400 transition-all has-[:checked]:border-nexus-500 has-[:checked]:bg-nexus-50/70"
+                  >
+                    <input
+                      type="radio"
+                      name="deliveryMethod"
+                      value="Pick-up Kurir NEXUS (Free < 5km)"
+                      checked
+                      class="accent-nexus-600"
+                    />
+                    <div>
+                      <span class="text-xs font-bold block text-slate-800"
+                        >Layanan Pick-up</span
+                      >
+                      <span class="text-[10px] text-slate-500"
+                        >Dijemput kurir NEXUS</span
+                      >
+                    </div>
+                  </label>
+                  <label
+                    class="p-3.5 rounded-xl border border-slate-200 flex items-center gap-2.5 cursor-pointer hover:border-nexus-400 transition-all has-[:checked]:border-nexus-500 has-[:checked]:bg-nexus-50/70"
+                  >
+                    <input
+                      type="radio"
+                      name="deliveryMethod"
+                      value="Self Drop-off ke Store"
+                      class="accent-nexus-600"
+                    />
+                    <div>
+                      <span class="text-xs font-bold block text-slate-800"
+                        >Drop-off ke Store</span
+                      >
+                      <span class="text-[10px] text-slate-500"
+                        >Diantar sendiri</span
+                      >
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="custAddress"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                >
+                  <i class="fa-solid fa-location-dot text-nexus-500 mr-1.5"></i>
+                  Alamat Lengkap / Catatan & Kode Promo *
+                </label>
+                <textarea
+                  id="custAddress"
+                  required
+                  rows="3"
+                  placeholder="Masukkan alamat penjemputan (jalan, nomor rumah, patokan) serta instruksi/kode promo..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-nexus-500 focus:ring-2 focus:ring-nexus-200 transition-all"
+                ></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button
+                  type="submit"
+                  id="submitBtn"
+                  class="w-full py-4 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-bold text-base shadow-lg shadow-nexus-400/40 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2"
+                >
+                  <i class="fa-solid fa-paper-plane text-sm"></i>
+                  <span id="btnText">Kirim Pesanan Sekarang</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-4 space-y-6">
+            <div
+              class="bg-nexus-900 text-white p-6 rounded-3xl shadow-xl space-y-4 border border-nexus-800"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-nexus-700 flex items-center justify-center text-nexus-300 text-xl font-bold"
+              >
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <h4 class="text-lg font-bold">Ketentuan Pick Up</h4>
+              <p class="text-xs text-nexus-200 leading-relaxed">
+                Fasilitas antar-jemput kurir NEXUS berlaku dengan ketentuan
+                layanan sebagai berikut:
+              </p>
+              <ul
+                class="space-y-3 text-xs text-slate-300 border-t border-nexus-800 pt-3"
+              >
+                <li class="flex items-start gap-2.5">
+                  <i
+                    class="fa-solid fa-circle-check text-emerald-400 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>Minimal order 3 pasang sepatu</strong> untuk
+                    mendapatkan fasilitas Free Pick Up</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i
+                    class="fa-solid fa-circle-check text-emerald-400 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>Radius jarak maksimal 5 km</strong> dari lokasi
+                    workshop NEXUS</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i
+                    class="fa-solid fa-circle-check text-emerald-400 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>Penjadwalan kurir otomatis</strong> setelah
+                    konfirmasi via formulir</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div
+              class="bg-white p-6 rounded-3xl border border-nexus-100 shadow-sm space-y-3"
+            >
+              <h5
+                class="text-xs font-bold uppercase tracking-wider text-nexus-600"
+              >
+                Jam Operasional Admin
+              </h5>
+              <p class="text-xs text-slate-700 font-medium">
+                Senin - Sabtu: 09.00 - 20.00 WIB
+              </p>
+              <p class="text-[11px] text-slate-400 italic">
+                *Orderan masuk di luar jam kerja akan diproses hari berikutnya.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-slate-900 text-white pt-16 pb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800 text-xs"
+        >
+          <div class="space-y-4">
+            <div class="flex items-center space-x-3">
+              <img
+                src="{{ url_for('static', filename='nexus-clean-logo.jpg') }}"
+                alt="Nexus Clean"
+                class="h-16 w-24 object-contain"
+              />
+            </div>
+            <p class="text-slate-400 leading-relaxed">
+              Layanan perawatan 6 treatment spesialis sepatu modern dengan
+              integrasi pemesanan otomatis.
+            </p>
+          </div>
+          <div>
+            <h5 class="font-bold text-white mb-4 text-sm">6 Treatment Utama</h5>
+            <ul class="space-y-2 text-slate-400">
+              <li>1. Fast Cleaning</li>
+              <li>2. Deep Cleaning</li>
+              <li>3. Hard Cleaning</li>
+              <li>4. Express Cleaning</li>
+              <li>5. Treatment Suede</li>
+              <li>6. Unyellowing</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-bold text-white mb-4 text-sm">Jam Operasional</h5>
+            <ul class="space-y-2 text-slate-400">
+              <li>Senin - Jumat: 09:00 - 20:00</li>
+              <li>Sabtu: 09:00 - 17:00</li>
+              <li class="text-nexus-300">Minggu: Libur</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-bold text-white mb-4 text-sm">Kontak Admin</h5>
+            <p class="text-slate-400 leading-relaxed">
+              Jl. Pala Barat 3, Tegal<br />WA Admin: +62 875-1361-9670
+            </p>
+          </div>
+        </div>
+        <div class="pt-8 text-center text-xs text-slate-500">
+          &copy; 2026 NEXUS Shoe Care. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/6287513619670?text=Halo%20NEXUS%20Shoe%20Care%2C%20saya%20ingin%20bertanya%20tentang%20layanan."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat NEXUS Shoe Care melalui WhatsApp"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 rounded-full bg-green-500 px-5 py-3.5 text-sm font-bold text-white shadow-xl transition hover:-translate-y-1 hover:bg-green-600 focus:outline-none focus:ring-4 focus:ring-green-300"
+    >
+      <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+      <span>Chat WhatsApp</span>
+    </a>
+
+    <!-- ================= PAYMENT MODAL ================= -->
+    <div
+      id="paymentModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden"
+    >
+      <div
+        onclick="closePaymentModal()"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+      ></div>
+      <div
+        class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl z-20 border border-nexus-200 relative max-h-[90vh] overflow-y-auto"
+      >
+        <h3 class="text-xl font-extrabold text-slate-900 text-center mb-1">
+          Metode Pembayaran
+        </h3>
+        <p class="text-slate-600 text-xs text-center mb-5">
+          Total Tagihan:
+          <strong id="payTotal" class="text-emerald-600 font-extrabold text-sm"
+            >Rp 0</strong
+          >
+        </p>
+
+        <!-- Tab Pilihan Metode Pembayaran -->
+        <div class="grid grid-cols-3 gap-2 mb-4 p-1 bg-slate-100 rounded-xl">
+          <button
+            type="button"
+            onclick="switchPayTab('ewallet')"
+            id="tabBtnEwallet"
+            class="py-2 text-xs font-bold rounded-lg transition-all bg-white text-nexus-700 shadow-sm"
+          >
+            E-Wallet
+          </button>
+          <button
+            type="button"
+            onclick="switchPayTab('bri')"
+            id="tabBtnBri"
+            class="py-2 text-xs font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+          >
+            Bank BRI
+          </button>
+          <button
+            type="button"
+            onclick="switchPayTab('cod')"
+            id="tabBtnCod"
+            class="py-2 text-xs font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+          >
+            COD
+          </button>
+        </div>
+
+        <!-- Panel 1: E-Wallet -->
+        <div id="payPanelEwallet" class="space-y-4">
+          <div
+            class="p-4 bg-nexus-50 border border-nexus-100 rounded-2xl space-y-3"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-nexus-800"
+                >E-Wallet (GoPay / DANA / Shopeepay)</span
+              >
+              <span
+                class="text-[10px] bg-nexus-200 text-nexus-800 font-bold px-2 py-0.5 rounded-md"
+                >Instan</span
+              >
+            </div>
+            <div
+              class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1"
+            >
+              <span
+                class="text-[10px] text-slate-400 font-medium uppercase block"
+                >Nomor E-Wallet:</span
+              >
+              <div class="flex items-center justify-between">
+                <span
+                  id="ewalletNo"
+                  class="font-mono font-extrabold text-base text-slate-900 tracking-wider"
+                  >0812-3456-7890</span
+                >
+                <button
+                  type="button"
+                  onclick="copyText('ewalletNo', 'Nomor E-Wallet')"
+                  class="text-[11px] text-nexus-600 hover:text-nexus-800 font-bold bg-nexus-100 hover:bg-nexus-200 px-2.5 py-1 rounded-lg transition-colors"
+                >
+                  <i class="fa-regular fa-copy mr-1"></i>Salin
+                </button>
+              </div>
+              <span class="text-[11px] text-slate-600 block pt-1 font-semibold"
+                >a.n. NEXUS Shoe Care</span
+              >
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Silahkan melalukan pembayaran sesuai nominal tagihan ke nomor
+              DANA/GoPay/Shopeepay di atas lalu klik konfirmasi di bawah.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="processOrder('E-Wallet (GoPay/DANA/OVO)')"
+            class="w-full py-3.5 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-bold text-xs shadow-md transition-all"
+          >
+            Konfirmasi Pembayaran E-Wallet
+          </button>
+        </div>
+
+        <!-- Panel 2: Transfer Bank BRI -->
+        <div id="payPanelBri" class="space-y-4 hidden">
+          <div
+            class="p-4 bg-nexus-50 border border-nexus-100 rounded-2xl space-y-3"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-nexus-800"
+                >Bank BRI</span
+              >
+              <span
+                class="text-[10px] bg-nexus-200 text-nexus-800 font-bold px-2 py-0.5 rounded-md"
+                >Transfer Bank</span
+              >
+            </div>
+            <div
+              class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1"
+            >
+              <span
+                class="text-[10px] text-slate-400 font-medium uppercase block"
+                >Nomor Rekening BRI:</span
+              >
+              <div class="flex items-center justify-between">
+                <span
+                  id="briNoRek"
+                  class="font-mono font-extrabold text-base text-slate-900 tracking-wider"
+                  >0123-0100-8829-501</span
+                >
+                <button
+                  type="button"
+                  onclick="copyText('briNoRek', 'Nomor Rekening BRI')"
+                  class="text-[11px] text-nexus-600 hover:text-nexus-800 font-bold bg-nexus-100 hover:bg-nexus-200 px-2.5 py-1 rounded-lg transition-colors"
+                >
+                  <i class="fa-regular fa-copy mr-1"></i>Salin
+                </button>
+              </div>
+              <span class="text-[11px] text-slate-600 block pt-1 font-semibold"
+                >a.n. NEXUS Shoe Care Official</span
+              >
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Transfer via ATM / BRImo ke nomor rekening BRI di atas sesuai
+              total biaya.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="processOrder('Transfer Bank BRI')"
+            class="w-full py-3.5 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-bold text-xs shadow-md transition-all"
+          >
+            Konfirmasi Transfer BRI
+          </button>
+        </div>
+
+        <!-- Panel 3: COD -->
+        <div id="payPanelCod" class="space-y-4 hidden">
+          <div
+            class="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-700 space-y-2"
+          >
+            <div
+              class="flex items-center gap-2 font-bold text-xs text-slate-900"
+            >
+              <i
+                class="fa-solid fa-hand-holding-dollar text-nexus-600 text-base"
+              ></i>
+              <span>Bayar di Tempat (COD)</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Pembayaran dilakukan secara tunai/cash langsung kepada kurir NEXUS
+              saat penjemputan atau pengantaran sepatu.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="processOrder('Bayar di Tempat (COD)')"
+            class="w-full py-3.5 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-bold text-xs shadow-md transition-all"
+          >
+            Konfirmasi Order (COD)
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="closePaymentModal()"
+          class="w-full mt-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all"
+        >
+          Batal & Kembali
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= SUCCESS CONFIRMATION MODAL ================= -->
+    <div
+      id="successModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden"
+    >
+      <div
+        onclick="closeSuccessModal()"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+      ></div>
+      <div
+        class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl z-10 border border-nexus-200 text-center space-y-4 relative"
+      >
+        <div
+          class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold"
+        >
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 class="text-2xl font-extrabold text-slate-900">
+          Pembayaran Berhasil & Pesanan Diproses!
+        </h3>
+        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+          Pembayaran Anda telah terverifikasi. Pesanan akan
+          <strong>segera diproses oleh Admin NEXUS</strong>.
+        </p>
+        <div
+          class="p-4 bg-nexus-50 rounded-2xl border border-nexus-100 text-left text-xs space-y-1.5 text-slate-700"
+        >
+          <div class="flex justify-between">
+            <span class="text-slate-400">Status Pesanan:</span>
+            <span class="font-bold text-emerald-600"
+              ><i class="fa-solid fa-check text-[10px]"></i> Diproses Admin
+              NEXUS</span
+            >
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">ID Transaksi:</span>
+            <span id="trxIdDisplay" class="font-mono font-bold text-slate-800"
+              >NX-882910</span
+            >
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Nama Customer:</span>
+            <span id="modalCustName" class="font-semibold text-slate-800"
+              >-</span
+            >
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Treatment Terpilih:</span>
+            <span id="modalTreatment" class="font-semibold text-nexus-700"
+              >-</span
+            >
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Bahan Sepatu:</span>
+            <span id="modalMaterial" class="font-semibold text-slate-800"
+              >-</span
+            >
+          </div>
+          <div
+            class="flex justify-between border-t border-nexus-200 pt-1.5 mt-1"
+          >
+            <span class="text-slate-500 font-bold">Total Pembayaran:</span>
+            <span id="modalTotal" class="font-extrabold text-emerald-600"
+              >-</span
+            >
+          </div>
+        </div>
+        <button
+          onclick="closeSuccessModal()"
+          class="w-full py-3.5 rounded-xl bg-nexus-600 hover:bg-nexus-700 text-white font-bold text-sm shadow-md transition-all"
+        >
+          Selesai & Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+      let currentSlide = 1;
+      setInterval(() => {
+        const slide1 = document.getElementById("heroSlide1");
+        const slide2 = document.getElementById("heroSlide2");
+        const slide3 = document.getElementById("heroSlide3");
+        if (slide1 && slide2 && slide3) {
+          if (currentSlide === 1) {
+            slide1.style.opacity = "0";
+            slide2.style.opacity = "0.55";
+            slide3.style.opacity = "0";
+            currentSlide = 2;
+          } else if (currentSlide === 2) {
+            slide1.style.opacity = "0";
+            slide2.style.opacity = "0";
+            slide3.style.opacity = "0.55";
+            currentSlide = 3;
+          } else {
+            slide1.style.opacity = "0.55";
+            slide2.style.opacity = "0";
+            slide3.style.opacity = "0";
+            currentSlide = 1;
+          }
+        }
+      }, 3500);
+
+      function updateBeforeAfter(val) {
+        const overlay = document.getElementById("beforeOverlay");
+        const handle = document.getElementById("sliderHandle");
+        if (overlay && handle) {
+          overlay.style.width = val + "%";
+          handle.style.left = val + "%";
+        }
+      }
+
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        if (menu) menu.classList.toggle("hidden");
+      }
+
+      function calculateTotal() {
+        const checkboxes = document.querySelectorAll(
+          'input[name="treatment"]:checked',
+        );
+        let totalUnit = 0;
+        let selectedNames = [];
+        checkboxes.forEach((chk) => {
+          totalUnit += parseInt(chk.getAttribute("data-price") || "0", 10);
+          selectedNames.push(chk.value);
+        });
+        const qty = parseInt(
+          document.getElementById("shoeQty").value || "1",
+          10,
+        );
+        const grandTotal = totalUnit * qty;
+        const summaryEl = document.getElementById("selectedTreatmentsSummary");
+        const priceEl = document.getElementById("totalPriceDisplay");
+        if (selectedNames.length === 0) {
+          if (summaryEl) summaryEl.textContent = "Belum ada treatment dipilih";
+          if (priceEl) priceEl.textContent = "Rp 0";
+        } else {
+          if (summaryEl) summaryEl.textContent = selectedNames.join(", ");
+          if (priceEl)
+            priceEl.textContent = "Rp " + grandTotal.toLocaleString("id-ID");
+        }
+        if (typeof checkMaterialCompatibility === "function") {
+          checkMaterialCompatibility();
+        }
+      }
+
+      function toggleTreatmentSelection(treatmentId) {
+        const targetChk = document.getElementById("chk_" + treatmentId);
+        if (targetChk) {
+          targetChk.checked = !targetChk.checked;
+          calculateTotal();
+        }
+        const formSection = document.getElementById("formulir-order");
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      function checkMaterialCompatibility() {
+        const materialSelect = document.getElementById("shoeMaterial");
+        if (!materialSelect) return;
+        const material = materialSelect.value;
+        const warningBox = document.getElementById("materialWarning");
+        const warnText = document.getElementById("warnMaterialText");
+        const isSuedeMaterial = material === "Suede/Nubuk";
+        const hasSuedeTreatment =
+          document.getElementById("chk_suede_clean") &&
+          document.getElementById("chk_suede_clean").checked;
+        const hasStandardTreatment =
+          (document.getElementById("chk_fast_clean") &&
+            document.getElementById("chk_fast_clean").checked) ||
+          (document.getElementById("chk_deep_clean") &&
+            document.getElementById("chk_deep_clean").checked) ||
+          (document.getElementById("chk_hard_clean") &&
+            document.getElementById("chk_hard_clean").checked) ||
+          (document.getElementById("chk_express_clean") &&
+            document.getElementById("chk_express_clean").checked);
+
+        if (isSuedeMaterial && hasStandardTreatment && !hasSuedeTreatment) {
+          warnText.innerHTML =
+            "Bahan <strong>Suede/Nubuk</strong> sangat sensitif. Anda memilih treatment standar yang berisiko merusak bahan. <strong>Sangat disarankan HANYA memilih Treatment Suede!</strong>";
+          warningBox.classList.remove("hidden");
+        } else if (isSuedeMaterial && !hasSuedeTreatment) {
+          warnText.innerHTML =
+            "Untuk bahan <strong>Suede/Nubuk</strong>, pastikan Anda mencentang <strong>Treatment Suede</strong> untuk perawatan yang aman dan maksimal.";
+          warningBox.classList.remove("hidden");
+        } else if (
+          isSuedeMaterial &&
+          hasStandardTreatment &&
+          hasSuedeTreatment
+        ) {
+          warnText.innerHTML =
+            "Anda memilih <strong>Treatment Suede</strong> bersamaan dengan treatment standar. Pastikan kombinasi ini aman (contoh: Deep Clean untuk insole, Suede untuk upper).";
+          warningBox.classList.remove("hidden");
+        } else {
+          warningBox.classList.add("hidden");
+        }
+      }
+
+      function claimPromo(promoDetails) {
+        const addressField = document.getElementById("custAddress");
+        if (addressField) {
+          if (!addressField.value.includes(promoDetails)) {
+            addressField.value =
+              `[PROMO: ${promoDetails}]\n` + addressField.value;
+          }
+        }
+        const notif = document.getElementById("selectedNotification");
+        const notifText = document.getElementById("notificationText");
+        if (notif && notifText) {
+          notifText.textContent = promoDetails;
+          notif.classList.remove("hidden");
+        }
+        const formSection = document.getElementById("formulir-order");
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      function switchPayTab(tab) {
+        const panels = ["Ewallet", "Bri", "Cod"];
+        panels.forEach((p) => {
+          const panelEl = document.getElementById("payPanel" + p);
+          const btnEl = document.getElementById("tabBtn" + p);
+          if (p.toLowerCase() === tab.toLowerCase()) {
+            panelEl.classList.remove("hidden");
+            btnEl.className =
+              "py-2 text-xs font-bold rounded-lg transition-all bg-white text-nexus-700 shadow-sm";
+          } else {
+            panelEl.classList.add("hidden");
+            btnEl.className =
+              "py-2 text-xs font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900";
+          }
+        });
+      }
+
+      function copyText(elementId, label) {
+        const textToCopy = document
+          .getElementById(elementId)
+          .innerText.replace(/-/g, "");
+        navigator.clipboard.writeText(textToCopy);
+        alert(label + " (" + textToCopy + ") berhasil disalin!");
+      }
+
+      function closePaymentModal() {
+        document.getElementById("paymentModal").classList.add("hidden");
+      }
+
+      function handleFormSubmission(e) {
+        e.preventDefault();
+        const checkboxes = document.querySelectorAll(
+          'input[name="treatment"]:checked',
+        );
+        if (checkboxes.length === 0) {
+          alert("Silakan pilih minimal 1 jenis treatment!");
+          return;
+        }
+        let totalUnit = 0;
+        checkboxes.forEach((chk) => {
+          totalUnit += parseInt(chk.getAttribute("data-price") || "0", 10);
+        });
+        const qty = parseInt(
+          document.getElementById("shoeQty").value || "1",
+          10,
+        );
+        const grandTotal = totalUnit * qty;
+
+        document.getElementById("payTotal").textContent =
+          "Rp " + grandTotal.toLocaleString("id-ID");
+        switchPayTab("ewallet");
+        document.getElementById("paymentModal").classList.remove("hidden");
+      }
+
+      async function processOrder(paymentMethod) {
+        closePaymentModal();
+        const submitBtn = document.getElementById("submitBtn");
+        const btnText = document.getElementById("btnText");
+        submitBtn.disabled = true;
+        btnText.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Menyimpan ke Database...`;
+
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        const material = document.getElementById("shoeMaterial")
+          ? document.getElementById("shoeMaterial").value
+          : "-";
+        const brand = document.getElementById("shoeBrand").value.trim();
+        const address = document.getElementById("custAddress").value.trim();
+        const deliveryMethod =
+          document.querySelector('input[name="deliveryMethod"]:checked')
+            ?.value || "-";
+
+        const checkboxes = document.querySelectorAll(
+          'input[name="treatment"]:checked',
+        );
+        let selectedTreatments = [];
+        let totalUnit = 0;
+        checkboxes.forEach((chk) => {
+          selectedTreatments.push(chk.value);
+          totalUnit += parseInt(chk.getAttribute("data-price") || "0", 10);
+        });
+        const qty = parseInt(
+          document.getElementById("shoeQty").value || "1",
+          10,
+        );
+        const grandTotal = totalUnit * qty;
+        const randomTrx = "NX-" + Math.floor(100000 + Math.random() * 900000);
+        const dateStr = new Date().toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+        const statusOrder = paymentMethod.includes("COD")
+          ? "Menunggu Pembayaran"
+          : "Diproses";
+
+        const payload = {
+          id: randomTrx,
+          name: name,
+          phone: phone,
+          service: `${selectedTreatments.join(", ")} (${qty} Pasang)`,
+          material: material,
+          status: statusOrder,
+          date: dateStr,
+          price: grandTotal,
+          qty: qty,
+          notes: `Merek: ${brand} | Metode: ${deliveryMethod} | Bayar: ${paymentMethod} | Alamat/Catatan: ${address}`,
+        };
+
+        try {
+          const response = await fetch("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok)
+            throw new Error("Gagal menyimpan pesanan ke server");
+
+          document.getElementById("trxIdDisplay").textContent = randomTrx;
+          document.getElementById("modalCustName").textContent = name;
+          document.getElementById("modalTreatment").textContent =
+            selectedTreatments.join(", ");
+          if (document.getElementById("modalMaterial"))
+            document.getElementById("modalMaterial").textContent = material;
+          document.getElementById("modalTotal").textContent =
+            "Rp " + grandTotal.toLocaleString("id-ID") + ` (${paymentMethod})`;
+
+          document.getElementById("successModal").classList.remove("hidden");
+          document.getElementById("orderForm").reset();
+          calculateTotal();
+          const notif = document.getElementById("selectedNotification");
+          if (notif) notif.classList.add("hidden");
+        } catch (error) {
+          alert("Terjadi kesalahan koneksi database: " + error.message);
+        } finally {
+          submitBtn.disabled = false;
+          btnText.innerHTML = `Kirim Pesanan Sekarang`;
+        }
+      }
+
+      function closeSuccessModal() {
+        document.getElementById("successModal").classList.add("hidden");
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        calculateTotal();
+      });
+    </script>
+  </body>
+</html>
